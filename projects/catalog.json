@@ -1,0 +1,41 @@
+{
+  "schema": "portfolio.project-catalog.v1",
+  "portfolio": "mdview",
+  "projects": [
+    {
+      "id": "PROOF",
+      "label": "Document validation and publishing",
+      "path": "projects/proof",
+      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/proof",
+      "workbench": "https://giodl73-repo.github.io/PROOF/"
+    },
+    {
+      "id": "MDCROP",
+      "label": "Context selection",
+      "path": "projects/mdcrop",
+      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/mdcrop",
+      "workbench": "https://giodl73-repo.github.io/MDCROP/"
+    },
+    {
+      "id": "MDPATH",
+      "label": "Document references",
+      "path": "projects/mdpath",
+      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/mdpath",
+      "workbench": "https://giodl73-repo.github.io/MDPATH/"
+    },
+    {
+      "id": "MDPORT",
+      "label": "Portable context bundles",
+      "path": "projects/mdport",
+      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/mdport",
+      "workbench": "https://giodl73-repo.github.io/MDPORT/"
+    },
+    {
+      "id": "SLICE",
+      "label": "Artifact queries",
+      "path": "projects/slice",
+      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/slice",
+      "workbench": "https://giodl73-repo.github.io/SLICE/"
+    }
+  ]
+}

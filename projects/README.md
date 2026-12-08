@@ -9,3 +9,5 @@
 | [SLICE](../projects/slice/) | [e99a4a8afb12](https://github.com/giodl73-repo/SLICE/commit/e99a4a8afb12e207117493f76b4851a8be55728e) |
 
 Each workspace preserves its own entry points, license, and evidence. Verify the project's original build, deployment, and downstream consumers before retiring the original repository.
+
+[Open the portfolio workbenches](https://giodl73-repo.github.io/NETWORK/?portfolio=mdview) · [Project catalog data](catalog.json)
