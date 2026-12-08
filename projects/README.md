@@ -21,3 +21,5 @@ Each workspace preserves its own entry points, license, and evidence. Verify the
 | [MDPATH](../projects/mdpath/) | Document references | [Workbench](https://giodl73-repo.github.io/MDPATH/) |
 | [MDPORT](../projects/mdport/) | Portable context bundles | [Workbench](https://giodl73-repo.github.io/MDPORT/) |
 | [SLICE](../projects/slice/) | Artifact queries | [Workbench](https://giodl73-repo.github.io/SLICE/) |
+
+[Open the MDVIEW workflow](https://giodl73-repo.github.io/NETWORK/journeys.html#mdview). Follow one source document from address resolution and selection through validation and MDPORT transfer.
