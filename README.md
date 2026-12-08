@@ -1,5 +1,9 @@
 # MDVIEW
 
+**Project portfolio.** Document addressing, selection, validation, and transfer. Projects include PROOF, MDCROP, MDPATH, MDPORT, SLICE. Start with the [project catalog](projects/README.md) for source and workbenches.
+
+[Project integration](PROJECT_INTEGRATION.md) · [Review roles](.roles/ROLE.md) · [License and source rights](LICENSE.md)
+
 Document references, selection, validation, rendering, and transfer.
 
 Start with the [project catalog](projects/README.md) and [review panel](.roles/ROLE.md).

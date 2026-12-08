@@ -11,3 +11,13 @@
 Each workspace preserves its own entry points, license, and evidence. Verify the project's original build, deployment, and downstream consumers before retiring the original repository.
 
 [Open the portfolio workbenches](https://giodl73-repo.github.io/NETWORK/?portfolio=mdview) · [Project catalog data](catalog.json)
+
+## Current project entry points
+
+| Project | Scope | Entry point |
+| --- | --- | --- |
+| [PROOF](../projects/proof/) | Document validation and publishing | [Workbench](https://giodl73-repo.github.io/PROOF/) |
+| [MDCROP](../projects/mdcrop/) | Context selection | [Workbench](https://giodl73-repo.github.io/MDCROP/) |
+| [MDPATH](../projects/mdpath/) | Document references | [Workbench](https://giodl73-repo.github.io/MDPATH/) |
+| [MDPORT](../projects/mdport/) | Portable context bundles | [Workbench](https://giodl73-repo.github.io/MDPORT/) |
+| [SLICE](../projects/slice/) | Artifact queries | [Workbench](https://giodl73-repo.github.io/SLICE/) |
