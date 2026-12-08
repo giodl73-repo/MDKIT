@@ -1,0 +1,10 @@
+{
+  "schema_version": "mdcrop.view.v1",
+  "name": "mdcrop-whole-repo-view",
+  "root": "..\\..",
+  "task": "explain MDCROP architecture and command surfaces",
+  "token_budget": 16000,
+  "seed": 0,
+  "include_extensions": ["md", "rs", "toml", "json"],
+  "exclude_dirs": ["target", ".git"]
+}

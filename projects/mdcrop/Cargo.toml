@@ -1,0 +1,33 @@
+[workspace]
+members = [
+    "crates/mdcrop-core",
+    "crates/mdcrop-cli",
+    "crates/mdcrop-web",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+authors = ["Gio Della-Libera"]
+license = "MIT"
+repository = "https://github.com/giodl73-repo/MDCROP"
+rust-version = "1.82"
+
+[workspace.dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+mdpath = { git = "https://github.com/giodl73-repo/MDPATH.git", branch = "master" }
+mdport = { version = "0.2.0", git = "https://github.com/giodl73-repo/MDPORT", rev = "86da46bfe78bd43fa5dd075dd1bb63344a624072" }
+slice-core = { git = "https://github.com/giodl73-repo/SLICE", package = "slice-core", rev = "ffa956cf8704cae5086af676c9044ae10a9a9b15" }
+
+# Canonical upstream dependencies. Local development can override these with
+# .cargo/config.toml copied from .cargo/config.local.example.toml.
+rctx-core = { git = "https://github.com/giodl73-repo/RLINE.git", package = "rctx-core", branch = "master" }
+rgraph-core = { git = "https://github.com/giodl73-repo/RLINE.git", package = "rgraph-core", branch = "master" }
+rstat-core = { git = "https://github.com/giodl73-repo/RLINE.git", package = "rstat-core", branch = "master" }
+ropt-core = { git = "https://github.com/giodl73-repo/RLINE.git", package = "ropt-core", branch = "master" }

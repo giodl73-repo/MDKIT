@@ -1,0 +1,10 @@
+{
+  "schema_version": "mdcrop.view.v1",
+  "name": "mdcrop-benchmark-docs-view",
+  "root": "..\\..\\docs",
+  "task": "explain MDCROP benchmark and view workflows",
+  "token_budget": 12000,
+  "seed": 0,
+  "include_extensions": ["md"],
+  "exclude_dirs": []
+}
