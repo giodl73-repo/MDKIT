@@ -1,0 +1,11 @@
+# MDVIEW project catalog
+
+| Imported project | Pinned source |
+| --- | --- |
+| [PROOF](../projects/proof/) | [add5351c0c03](https://github.com/giodl73-repo/PROOF/commit/add5351c0c03dcbf61d66602201ea3fd510cc13b) |
+| [MDCROP](../projects/mdcrop/) | [5290ec4a915f](https://github.com/giodl73-repo/MDCROP/commit/5290ec4a915f9a459e999c6195ed083d016b2574) |
+| [MDPATH](../projects/mdpath/) | [354bd0be8acc](https://github.com/giodl73-repo/MDPATH/commit/354bd0be8acc4ad625a236101622f58dc7061c0e) |
+| [MDPORT](../projects/mdport/) | [02cc7752eaf7](https://github.com/giodl73-repo/MDPORT/commit/02cc7752eaf76d7cbfe7569a5421891a29fd8325) |
+| [SLICE](../projects/slice/) | [e99a4a8afb12](https://github.com/giodl73-repo/SLICE/commit/e99a4a8afb12e207117493f76b4851a8be55728e) |
+
+Each workspace preserves its own entry points, license, and evidence. Verify the project's original build, deployment, and downstream consumers before retiring the original repository.
