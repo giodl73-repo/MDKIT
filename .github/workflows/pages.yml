@@ -1,0 +1,96 @@
+name: MDVIEW workbenches
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pages.yml
+      - tools/stage-pages.sh
+      - projects/proof/**
+      - projects/mdcrop/**
+      - projects/mdpath/**
+      - projects/mdport/**
+      - projects/slice/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [proof, mdcrop, mdpath, mdport, slice]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Qualify the independently built project
+        shell: bash
+        run: bash tools/stage-pages.sh "${{ matrix.project }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mdview-site-${{ matrix.project }}
+          path: target/pages
+          if-no-files-found: error
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mdview-site-*
+          path: site
+          merge-multiple: true
+      - name: Write the project entry page
+        run: |
+          cat > site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>MDVIEW workbenches</title>
+          <main>
+            <h1>MDVIEW workbenches</h1>
+            <ul>
+              <li><a href="proof/">PROOF document validation</a></li>
+              <li><a href="mdcrop/">MDCROP context selection</a></li>
+              <li><a href="mdpath/">MDPATH document addressing</a></li>
+              <li><a href="mdport/">MDPORT bundle inspection</a></li>
+              <li><a href="slice/">SLICE document segmentation</a></li>
+            </ul>
+            <p><a href="https://github.com/giodl73-repo/MDVIEW">Project source and guides</a></p>
+          </main>
+          </html>
+          HTML
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
