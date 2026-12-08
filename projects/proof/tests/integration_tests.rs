@@ -615,12 +615,12 @@ fn write_real_mdcrop_bin(dir: &Path, mdcrop_manifest: &Path) -> PathBuf {
     };
     let script = if cfg!(windows) {
         format!(
-            "@echo off\r\ncargo run --quiet --manifest-path \"{}\" -- %*\r\n",
+            "@echo off\r\ncargo run --quiet --bin mdcrop --manifest-path \"{}\" -- %*\r\n",
             mdcrop_manifest.display()
         )
     } else {
         format!(
-            "#!/bin/sh\ncargo run --quiet --manifest-path '{}' -- \"$@\"\n",
+            "#!/bin/sh\ncargo run --quiet --bin mdcrop --manifest-path '{}' -- \"$@\"\n",
             mdcrop_manifest.display()
         )
     };
