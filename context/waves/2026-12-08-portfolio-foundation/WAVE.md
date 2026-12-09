@@ -29,3 +29,12 @@ A missing input reported no source files with exit 0 and preserved the
 existing HTML. Correcting the input restored a successful one-file compile
 with the same SHA-256, a6c6f86e043dabf110a0f62b99c48181d72dfb341cfa6b6c9126a89c53faf3be.
 Fresh-reader validation remains pending.
+
+## Project membership contract
+
+On base d17c7d7b87f342794ff7d6c2638b22998b78c131, the host enabled CHARTER's structural catalog membership
+contract. Running the Rust CHARTER check verified all 5
+members, including project review ownership and acceptance record paths.
+Initial host-owned records link the project entry points and record the
+expected task and recovery checks. Runtime evidence and owner readiness
+remain governed by the project records.
