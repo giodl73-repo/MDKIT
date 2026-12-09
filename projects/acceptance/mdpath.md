@@ -4,7 +4,7 @@
 
 Resolve a named element in supplied Markdown and return the element and its source lines.
 
-[Source quickstart and license](README.md) · [Native adapter tests](web/adapter/src/lib.rs) · [Public workbench](https://giodl73-repo.github.io/MDVIEW/mdpath/)
+[Source quickstart and license](../mdpath/README.md) · [Native adapter tests](../mdpath/web/adapter/src/lib.rs) · [Public workbench](https://giodl73-repo.github.io/MDVIEW/mdpath/)
 
 Run from the repository root:
 
