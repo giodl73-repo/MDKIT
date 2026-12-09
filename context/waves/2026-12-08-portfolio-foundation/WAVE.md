@@ -18,3 +18,14 @@ locked dependency identities. MDCROP's WASM probe uses the same versions at
 their owning repositories. A live browser loaded each original and active
 WASM and produced matching sample downloads. Use the
 [project index](../../../projects/README.md) for the active workbenches.
+
+## GUIDE formatting exercise
+
+On base 4373a800b9aa0c9b2bfb4974069b6c29aec3f975, the [PROOF walkthrough](../../../docs/guides/proof-rendering.source.md)
+was built with Rust 1.95.0 and the locked PROOF dependencies. The
+documented HTML compile ran with a temporary output path. The generated
+HTML contained the title, four ordered task sections, and command block.
+A missing input reported no source files with exit 0 and preserved the
+existing HTML. Correcting the input restored a successful one-file compile
+with the same SHA-256, a6c6f86e043dabf110a0f62b99c48181d72dfb341cfa6b6c9126a89c53faf3be.
+Fresh-reader validation remains pending.
