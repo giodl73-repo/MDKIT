@@ -28,3 +28,18 @@ The [hosted CLI workflow](../.github/workflows/mdkit-cli.yml) tests the locked C
 Tested revision: `aa142a6757a1125dab77d32d0e929fd8b8cc1594`. Its source tree matched the reviewed PR head. Windows and Linux passed the locked CLI checks.
 Reviewer and review date: Codex implementation verification, 2026-12-09.
 Decision and open evidence: The build and recovery checks passed. Fresh-reader review and the [host panel](../.roles/ROLE.md) release decision are pending.
+
+## Clean-checkout replay on December 10
+
+At `bf48bfd38e24f32ce879785479c4e87620254e51`, a clean Windows
+checkout installed the CLI with `cargo +1.95.0 install --locked --path tools/mdkit`.
+The README's bundled example built valid HTML with SHA-256
+`00bdb81ee28a8be6dd37c472b804fdacad29d5a933a1e203cb8a1bcb7b1ea375`.
+A build with a missing source returned a nonzero exit and preserved the HTML.
+Repeating the documented example restored a successful build with the same hash.
+
+Chromium loaded PROOF's public example and downloaded `document.html`.
+CHARTER `a84dbd4d` reported all five project memberships passing:
+PROOF, MDCROP, MDPATH, MDPORT, and SLICE. Evidence covers maintainer replay,
+browser export, and structural membership. Fresh-reader and hosted release
+evidence remain open.
