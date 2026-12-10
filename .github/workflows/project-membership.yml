@@ -1,0 +1,26 @@
+name: Project membership
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  membership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: giodl73-repo/CHARTER
+          ref: a6d019694d8c7fced17c5fe73ae93d9f1f36cf58
+          path: .charter-checker
+          persist-credentials: false
+      - name: Validate catalog membership
+        run: >
+          cargo run --locked
+          --manifest-path .charter-checker/tools/charter-repo/Cargo.toml
+          -- check "$GITHUB_WORKSPACE" --json
