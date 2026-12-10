@@ -83,3 +83,11 @@ record adopts CHARTER’s task, recovery, and review fields. The record
 retains the observed Windows guide replay and the hosted Windows and
 Linux CLI checks. Fresh-reader and host panel review remain pending.
 Run `charter-repo check . --json` to replay the structural check.
+
+## Document reader entry points
+
+At base `f49bd6eca87e0c179e2055012b89a009dc45f060`, the root README links the
+document task flow to the existing project workbenches. Ran
+`cargo +1.95.0 run --locked --manifest-path tools/mdkit/Cargo.toml -- build docs/guides/proof-rendering.source.md -o <temporary HTML path>`
+on Windows and verified the heading in the rendered page. The screenshot shows
+that output.
