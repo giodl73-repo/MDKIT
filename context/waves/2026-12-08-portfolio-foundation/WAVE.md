@@ -45,3 +45,10 @@ The pull request [membership workflow](../../../.github/workflows/project-member
 uses CHARTER a6d019694d8c7fced17c5fe73ae93d9f1f36cf58 and locked Cargo dependencies.
 The first hosted membership check passed. The [PROOF acceptance record](../../../projects/acceptance/proof.md)
 records the task and failure recovery replay, including the tested revision.
+
+## Document suite direction
+
+On base cd2caee95609440374d45755b6ea2539d2cb09e5, the host recorded the proposed shared MDVIEW CLI
+and opened a suite acceptance record for the guide-build workflow.
+Existing PROOF formatting evidence supplies the comparison baseline.
+The shared CLI implementation and verification remain pending.
