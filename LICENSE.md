@@ -1,4 +1,4 @@
-# MDVIEW licensing and source rights
+# MDKIT licensing and source rights
 
 This notice applies to the destination workspace's own contributions. Each imported
 project in \`projects/\` or \`crates/\` retains the notices, copyrights, grants, and
@@ -19,7 +19,7 @@ publication content are licensed under [CC BY-NC 4.0](https://creativecommons.or
 unless the relevant file carries different terms. Attributed noncommercial sharing
 and adaptation are allowed. Commercial use requires separate written permission.
 
-Suggested attribution: **MDVIEW, by Gio Della-Libera, https://github.com/giodl73-repo/MDVIEW**.
+Suggested attribution: **MDKIT, by Gio Della-Libera, https://github.com/giodl73-repo/MDKIT**.
 
 ## Data, imports, and dependencies
 

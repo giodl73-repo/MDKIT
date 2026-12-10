@@ -1,4 +1,4 @@
-# MDVIEW project catalog
+# MDKIT project catalog
 
 | Imported project | Pinned source |
 | --- | --- |
@@ -16,10 +16,10 @@ Each workspace preserves its own entry points, license, and evidence. Verify the
 
 | Project | Scope | Entry point |
 | --- | --- | --- |
-| [PROOF](../projects/proof/) | Document validation and publishing | [Workbench](https://giodl73-repo.github.io/MDVIEW/proof/) |
-| [MDCROP](../projects/mdcrop/) | Context selection | [Workbench](https://giodl73-repo.github.io/MDVIEW/mdcrop/) |
-| [MDPATH](../projects/mdpath/) | Document references | [Workbench](https://giodl73-repo.github.io/MDVIEW/mdpath/) |
-| [MDPORT](../projects/mdport/) | Portable context bundles | [Workbench](https://giodl73-repo.github.io/MDVIEW/mdport/) |
-| [SLICE](../projects/slice/) | Artifact queries | [Workbench](https://giodl73-repo.github.io/MDVIEW/slice/) |
+| [PROOF](../projects/proof/) | Document validation and publishing | [Workbench](https://giodl73-repo.github.io/MDKIT/proof/) |
+| [MDCROP](../projects/mdcrop/) | Context selection | [Workbench](https://giodl73-repo.github.io/MDKIT/mdcrop/) |
+| [MDPATH](../projects/mdpath/) | Document references | [Workbench](https://giodl73-repo.github.io/MDKIT/mdpath/) |
+| [MDPORT](../projects/mdport/) | Portable context bundles | [Workbench](https://giodl73-repo.github.io/MDKIT/mdport/) |
+| [SLICE](../projects/slice/) | Artifact queries | [Workbench](https://giodl73-repo.github.io/MDKIT/slice/) |
 
-[Open the MDVIEW workflow](https://giodl73-repo.github.io/NETWORK/journeys.html#mdview). Follow one source document from address resolution and selection through validation and MDPORT transfer.
+[Open the MDKIT workflow](https://giodl73-repo.github.io/NETWORK/journeys.html#mdview). Follow one source document from address resolution and selection through validation and MDPORT transfer.

@@ -8,13 +8,13 @@ Turn this Markdown guide into an HTML page you can open locally and inspect.
 
 ## Start here
 
-Use a checkout of MDVIEW with Git and Rust 1.95.0 installed. Run the commands
-from the MDVIEW root. This file, `docs/guides/proof-rendering.source.md`, is the
+Use a checkout of MDKIT with Git and Rust 1.95.0 installed. Run the commands
+from the MDKIT root. This file, `docs/guides/proof-rendering.source.md`, is the
 sample input. The first build may need to fetch Rust dependencies.
 
 ## Complete the task
 
-Run this from the MDVIEW root. Cargo builds PROOF, then passes the arguments
+Run this from the MDKIT root. Cargo builds PROOF, then passes the arguments
 after `--` to the compiler.
 
 ```sh

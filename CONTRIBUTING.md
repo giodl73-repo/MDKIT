@@ -1,4 +1,4 @@
-# Contributing to MDVIEW
+# Contributing to MDKIT
 
 Consult the [review panel](.roles/ROLE.md), the [project contract](contracts/projects.md),
 and the [scoped license notice](LICENSE.md) before submitting changes.

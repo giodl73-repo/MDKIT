@@ -1,11 +1,11 @@
-# MDVIEW suite acceptance
+# MDKIT suite acceptance
 
 ## Promise and scope
 
-- Project and owner: MDVIEW suite, reviewed by the [host panel](../.roles/ROLE.md) with PROOF owning compilation behavior.
+- Project and owner: MDKIT suite, reviewed by the [host panel](../.roles/ROLE.md) with PROOF owning compilation behavior.
 - Intended user and task: A maintainer builds one guide from Markdown and can identify the current HTML output.
 - Starting point: The [existing PROOF walkthrough](guides/proof-rendering.source.md) and a locked PROOF build.
-- Scope: The first shared CLI workflow. The cross-tool export workflow remains planned in the [product plan](../PRODUCT_PLAN.md#mdview-document-suite).
+- Scope: The first shared CLI workflow. The cross-tool export workflow remains planned in the [product plan](../PRODUCT_PLAN.md#mdkit-document-suite).
 
 ## Verification
 

@@ -1,4 +1,4 @@
-# MDVIEW product plan
+# MDKIT product plan
 
 Document references, selectors, portable bundles, and validation.
 
@@ -8,7 +8,7 @@ Document references, selectors, portable bundles, and validation.
 
 Preserve the native CLIs and their file and query contracts. Keep domain ranking and scenario behavior in consumers. Keep governance and public release claims tied to the evidence in the [active wave](context/waves/2026-12-08-portfolio-foundation/WAVE.md).
 
-## MDVIEW document suite
+## MDKIT document suite
 
 Give readers and maintainers one entry point for working with documents
 across the suite. Organize the CLI around tasks and use the owning tools
@@ -26,7 +26,7 @@ for their native operations.
 
 The proposed entry point is:
 
-    mdview guide build docs/guides/proof-rendering.source.md --format html --output guide.html
+    mdkit guide build docs/guides/proof-rendering.source.md --format html --output guide.html
 
 Accept one explicit source and output. Call PROOF for compilation. Report
 the output path and actual result. A missing source, rejected input, or
@@ -44,7 +44,7 @@ needs a query over structured records.
 
 ### Shared suite behavior
 
-Use consistent help, diagnostics, and artifact reporting at the MDVIEW
+Use consistent help, diagnostics, and artifact reporting at the MDKIT
 entry point. Keep the native CLIs and file formats as supported entry
 points. Reuse the same project contracts across CLI, browser, and future
 clients. Validate each joined workflow against its native result and a

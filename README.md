@@ -1,4 +1,4 @@
-# MDVIEW
+# MDKIT
 
 **Project portfolio.** Document addressing, selection, validation, and transfer. Projects include PROOF, MDCROP, MDPATH, MDPORT, SLICE. Start with the [project catalog](projects/README.md) for source and workbenches.
 
@@ -12,9 +12,9 @@ Start with the [project catalog](projects/README.md) and [review panel](.roles/R
 
 ## Suite roadmap
 
-The [product plan](PRODUCT_PLAN.md#mdview-document-suite) defines a shared
+The [product plan](PRODUCT_PLAN.md#mdkit-document-suite) defines a shared
 CLI for workflows across the tools. The first planned command,
-`mdview guide build`, uses PROOF to render a guide and reports the artifact
+`mdkit guide build`, uses PROOF to render a guide and reports the artifact
 it actually produced. The [acceptance record](docs/acceptance.md) defines
 the build and recovery checks.
 

@@ -1,4 +1,4 @@
-# MDVIEW project contract
+# MDKIT project contract
 
 Use projects/<id>/ for the project's source, own entry points, tests, fixtures, notices, and provenance. Register it in the [project catalog](../projects/README.md). Keep source pins and dependency boundaries explicit.
 
