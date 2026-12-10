@@ -75,3 +75,11 @@ The [suite acceptance record](../../../docs/acceptance.md) captures the
 commands, result hash, and pending fresh-reader review. The
 [hosted CLI workflow](../../../.github/workflows/mdkit-cli.yml) covers Windows
 and Linux.
+
+## Suite acceptance contract
+
+On `aa142a6757a1125dab77d32d0e929fd8b8cc1594`, the suite acceptance
+record adopts CHARTER’s task, recovery, and review fields. The record
+retains the observed Windows guide replay and the hosted Windows and
+Linux CLI checks. Fresh-reader and host panel review remain pending.
+Run `charter-repo check . --json` to replay the structural check.
