@@ -1,4 +1,4 @@
-# MDVIEW review panel
+# MDKIT review panel
 
 | Role | Responsibility |
 | --- | --- |

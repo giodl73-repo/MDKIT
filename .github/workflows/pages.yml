@@ -1,4 +1,4 @@
-name: MDVIEW workbenches
+name: MDKIT workbenches
 
 on:
   pull_request:
@@ -72,9 +72,9 @@ jobs:
           <html lang="en">
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
-          <title>MDVIEW workbenches</title>
+          <title>MDKIT workbenches</title>
           <main>
-            <h1>MDVIEW workbenches</h1>
+            <h1>MDKIT workbenches</h1>
             <ul>
               <li><a href="proof/">PROOF document validation</a></li>
               <li><a href="mdcrop/">MDCROP context selection</a></li>
@@ -82,7 +82,7 @@ jobs:
               <li><a href="mdport/">MDPORT bundle inspection</a></li>
               <li><a href="slice/">SLICE document segmentation</a></li>
             </ul>
-            <p><a href="https://github.com/giodl73-repo/MDVIEW">Project source and guides</a></p>
+            <p><a href="https://github.com/giodl73-repo/MDKIT">Project source and guides</a></p>
           </main>
           </html>
           HTML

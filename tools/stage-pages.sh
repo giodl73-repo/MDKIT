@@ -9,7 +9,7 @@ case "$name" in
     mdpath) revision=354bd0be8acc4ad625a236101622f58dc7061c0e ;;
     mdport) revision=02cc7752eaf76d7cbfe7569a5421891a29fd8325 ;;
     slice) revision=e99a4a8afb12e207117493f76b4851a8be55728e ;;
-    *) echo "Unknown MDVIEW workbench: $name" >&2; exit 1 ;;
+    *) echo "Unknown MDKIT workbench: $name" >&2; exit 1 ;;
 esac
 
 source_dir="${RUNNER_TEMP:?}/mdview-$name-source"

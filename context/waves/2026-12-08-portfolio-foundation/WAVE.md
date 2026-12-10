@@ -52,3 +52,11 @@ On base cd2caee95609440374d45755b6ea2539d2cb09e5, the host recorded the proposed
 and opened a suite acceptance record for the guide-build workflow.
 Existing PROOF formatting evidence supplies the comparison baseline.
 The shared CLI implementation and verification remain pending.
+
+## MDKIT suite name
+
+On base 72e9b600070b713b19a9c42da61502bb44c7b414, the current documentation, catalog, and publishing entry
+points move from MDVIEW to MDKIT. The planned guide command is
+mdkit guide build. Existing Cargo pins keep their original Git URL and
+revision. The project-site workbenches move to the MDKIT Pages path.
+The NETWORK launcher retains its original portfolio key for deep links.

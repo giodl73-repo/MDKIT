@@ -1,4 +1,4 @@
-# MDVIEW agent instructions
+# MDKIT agent instructions
 
 Read [CONTEXT.md](CONTEXT.md), [README.md](README.md), [PRODUCT_PLAN.md](PRODUCT_PLAN.md), and the [wave index](context/waves/PHASES.md). Use the [review panel](.roles/ROLE.md), [common project contract](PROJECT_INTEGRATION.md), and [scoped licenses](LICENSE.md).
 
