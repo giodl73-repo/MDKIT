@@ -38,3 +38,10 @@ members, including project review ownership and acceptance record paths.
 Initial host-owned records link the project entry points and record the
 expected task and recovery checks. Runtime evidence and owner readiness
 remain governed by the project records.
+
+## Hosted membership and acceptance replay
+
+The pull request [membership workflow](../../../.github/workflows/project-membership.yml)
+uses CHARTER a6d019694d8c7fced17c5fe73ae93d9f1f36cf58 and locked Cargo dependencies.
+The first hosted membership check passed. The [PROOF acceptance record](../../../projects/acceptance/proof.md)
+records the task and failure recovery replay, including the tested revision.
