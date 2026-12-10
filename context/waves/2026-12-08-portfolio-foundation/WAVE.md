@@ -12,7 +12,7 @@ The [review panel](../../../.roles/ROLE.md) owns release and contract decisions.
 
 ## Active browser releases
 
-MDVIEW qualifies PROOF, MDCROP, MDPATH, MDPORT, and SLICE under its own Pages
+MDKIT qualifies PROOF, MDCROP, MDPATH, MDPORT, and SLICE under its own Pages
 release. The PROOF and MDCROP builds use their current imported source and
 locked dependency identities. MDCROP's WASM probe uses the same versions at
 their owning repositories. A live browser loaded each original and active
@@ -51,12 +51,27 @@ records the task and failure recovery replay, including the tested revision.
 On base cd2caee95609440374d45755b6ea2539d2cb09e5, the host recorded the proposed shared MDVIEW CLI
 and opened a suite acceptance record for the guide-build workflow.
 Existing PROOF formatting evidence supplies the comparison baseline.
-The shared CLI implementation and verification remain pending.
+The shared CLI implementation and verification were pending at that revision.
 
 ## MDKIT suite name
 
 On base 72e9b600070b713b19a9c42da61502bb44c7b414, the current documentation, catalog, and publishing entry
-points move from MDVIEW to MDKIT. The planned guide command is
+points move from MDVIEW to MDKIT. The guide-build proposal at that revision was
 mdkit guide build. Existing Cargo pins keep their original Git URL and
 revision. The project-site workbenches move to the MDKIT Pages path.
 The NETWORK launcher retains its original portfolio key for deep links.
+
+## MDKIT guide build
+
+The first suite command is `mdkit build guide.source.md` with optional
+`-o <path>`. The CLI uses the PROOF library for compilation and HTML
+rendering. It prints the output path after replacing the destination
+with the completed artifact. Each build uses its own temporary files.
+
+On base d249ee2cf0af6f1cb14121f0ea6870029b8c48c1 with the CLI changes applied,
+Rust 1.95.0 and the locked MDKIT dependencies passed five Windows CLI tests.
+The locked PROOF command produced identical HTML for the bundled fixture.
+The [suite acceptance record](../../../docs/acceptance.md) captures the
+commands, result hash, and pending fresh-reader review. The
+[hosted CLI workflow](../../../.github/workflows/mdkit-cli.yml) covers Windows
+and Linux.

@@ -1,0 +1,13 @@
+[package]
+name = "mdkit"
+version = "0.1.0"
+edition = "2021"
+description = "Build Markdown guides with MDKIT"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+proof = { path = "../../projects/proof" }
+tempfile = "3"
