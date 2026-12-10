@@ -2,20 +2,27 @@
 
 ## Promise and scope
 
-- Project and owner: MDKIT suite, reviewed by the [host panel](../.roles/ROLE.md) with PROOF owning compilation behavior.
-- Intended user and task: A maintainer builds one guide from Markdown and can identify the current HTML output.
-- Starting point: The [existing PROOF walkthrough](guides/proof-rendering.source.md) and a locked PROOF build.
-- Scope: The first shared CLI workflow. The cross-tool export workflow remains planned in the [product plan](../PRODUCT_PLAN.md#mdkit-document-suite).
+- MDKIT's [host panel](../.roles/ROLE.md) reviews the suite. PROOF owns compilation behavior.
+- A maintainer builds one guide from Markdown and can identify the current HTML output.
+- The [bundled PROOF walkthrough](guides/proof-rendering.source.md) is the source fixture. Use a locked MDKIT CLI build and the locked native PROOF build.
+- The [product plan](../PRODUCT_PLAN.md#mdkit-document-suite) describes the planned cross-tool workflows.
 
 ## Verification
 
-| Requirement | Fixture and exact steps | Expected outcome | Observed outcome and evidence |
-|---|---|---|---|
-| One useful task | Run the proposed guide build command from the suite plan on the bundled guide. | One HTML artifact is produced at the selected path and matches the reference PROOF build. | Pending |
-| One failure and recovery | Build into an existing output path with a mistyped source. Then retry with the bundled guide path. | The first command exits nonzero and preserves the prior output. The corrected command succeeds and reports its artifact. | Pending |
-| Native compatibility | Replay the owning PROOF workflow using the same fixture and locked version. | The suite output matches PROOF and the native CLI retains its existing behavior. | Pending |
-| Guide usability | Ask a fresh reader to follow the linked walkthrough and recover from a mistyped path. | The reader can identify the current output and recover using the written instructions. | Pending |
+Copy the fixture into a temporary directory and run these commands from that directory with the installed binaries.
 
-Tested revision: Pending
-Reviewer and review date: Pending
-Decision and open evidence: Planned suite workflow. The prior PROOF replay is recorded in the [PROOF acceptance record](../projects/acceptance/proof.md). The shared CLI checks await implementation.
+| Requirement | Exact steps | Expected outcome | Observed on Windows |
+|---|---|---|---|
+| Build a guide | Run `mdkit build proof-rendering.source.md`. | Exit 0 and print `proof-rendering.html`. The adjacent artifact opens as HTML. | Exit 0 with the expected path and byte-for-byte equality with native PROOF. |
+| Preserve and recover | Run `mdkit build mistyped.source.md -o proof-rendering.html`, then `mdkit build proof-rendering.source.md -o proof-rendering.html`. | The first command exits nonzero and keeps the old artifact. The corrected command exits 0 and prints the current artifact. | Exit 1 for the missing source and unchanged output. After putting stale text in the destination, the corrected command exited 0 and restored the expected HTML. |
+| Native compatibility | Run `proof compile proof-rendering.source.md --target html -o proof.html`. | PROOF compiles one guide and produces matching HTML. | PROOF reported one compiled file and zero warnings. Both files had SHA-256 `00bdb81ee28a8be6dd37c472b804fdacad29d5a933a1e203cb8a1bcb7b1ea375`. |
+| Failure handling and parallel use | Run `cargo +1.95.0 test --locked --manifest-path tools/mdkit/Cargo.toml` from the repository root. | Rejected input, source collision, and failed replacement preserve the prior file. Independent builds publish separately. | Five tests passed, including a Windows file lock that prevented replacement. |
+| Guide usability | Ask a fresh reader to follow the [README build instructions](../README.md#build-a-guide) and recover from a mistyped path. | The reader identifies the current output and recovers using the written instructions. | Pending. |
+
+The fixtures and unchanged PROOF source were tested on base
+`d249ee2cf0af6f1cb14121f0ea6870029b8c48c1` with the MDKIT CLI changes
+applied. Implementation verification ran on Windows on 2026-12-09.
+Native verification ran `cargo +1.95.0 test --locked --manifest-path projects/proof/Cargo.toml --bin proof --test compile_errors`
+with 55 CLI unit tests and 9 compiler error tests passing.
+The [hosted CLI workflow](../.github/workflows/mdkit-cli.yml) tests the locked CLI on Windows and Linux.
+Fresh-reader review and the [host panel](../.roles/ROLE.md) release decision are pending.

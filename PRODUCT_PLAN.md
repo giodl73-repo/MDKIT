@@ -22,20 +22,23 @@ for their native operations.
 | MDPORT | Carry document context, metadata, and provenance between consumers. |
 | SLICE | Query and filter structured records and artifact views. |
 
-### First workflow: build a guide
+### Build a guide
 
-The proposed entry point is:
+`mdkit build guide.source.md` compiles one Markdown source to HTML using
+PROOF and prints the output path. The default is `guide.html` next to
+the source. Add `-o <path>` to choose the destination. A missing source,
+rejected input, or failed write returns a nonzero exit and preserves any
+prior output. The existing PROOF walkthrough is the reference fixture,
+and CHARTER GUIDE supplies the authoring and reader-review method.
 
-    mdkit guide build docs/guides/proof-rendering.source.md --format html --output guide.html
+### Planned suite commands
 
-Accept one explicit source and output. Call PROOF for compilation. Report
-the output path and actual result. A missing source, rejected input, or
-failed write must return a nonzero exit and preserve any prior output.
-A later successful build must make the newly generated artifact identifiable.
-Use the existing PROOF walkthrough as the reference fixture and CHARTER
-GUIDE for the authoring and reader-review method.
-
-### Next workflow: resolve, select, and export
+| Command | Intended task |
+|---|---|
+| `mdkit check` | Validate a Markdown source or document collection with PROOF. |
+| `mdkit resolve` | Find the source element addressed by an MDPATH reference. |
+| `mdkit pack` | Carry document content and provenance in an MDPORT bundle. |
+| `mdkit query` | Filter structured records and artifact views with SLICE. |
 
 Prove one handoff from an MDPATH reference through MDCROP selection to a
 portable MDPORT bundle. Verify the selected content, original source
