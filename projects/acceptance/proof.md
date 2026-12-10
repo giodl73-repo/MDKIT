@@ -5,9 +5,10 @@ and use the project review panel for verification and readiness decisions.
 
 | Requirement | Fixture and exact steps | Expected outcome | Observed outcome and evidence |
 |---|---|---|---|
-| One useful task | Render the bundled task guide with the locked PROOF HTML command. | One file compiles and the HTML preserves the section order and command block. | The active wave records the verified formatting and recovery run. |
-| One failure and recovery | Compile with a missing source, then retry with the documented path. | The previous HTML remains until the corrected compile reproduces the output. | Pending. |
+| One useful task | Render the bundled task guide with the locked PROOF HTML command. | One file compiles and the HTML preserves the section order and command block. | The locked Rust 1.95.0 replay produced one HTML file with the expected headings and command block. |
+| One failure and recovery | Compile with a missing source, then retry with the documented path. | The previous HTML remains until the corrected compile reproduces the output. | The missing source produced no output and returned exit 0. The prior HTML remained in place. Restoring the documented source reproduced the same HTML SHA-256. |
 
-Tested revision: Pending.
-Reviewer and review date: Pending.
-Decision and open evidence: Initial membership record. Complete any pending replay before making a readiness claim.
+Tested revision: 0ac01cf37448235360910def1d8e31c6288780b5
+Environment and tool versions: Windows, Rust 1.95.0, locked PROOF CLI. Recovered SHA-256 a6c6f86e043dabf110a0f62b99c48181d72dfb341cfa6b6c9126a89c53faf3be.
+Reviewer and review date: Integrating agent, 2026-12-09.
+Decision and open evidence: The formatting and recovery replay passed. Fresh-reader validation remains pending.
