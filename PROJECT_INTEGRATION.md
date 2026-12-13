@@ -17,3 +17,23 @@ For a cutover, pin the source tree, exercise the original project checks from th
 ## Shared operating rules
 
 Follow the [portfolio project-hosting standard](https://github.com/giodl73-repo/giodl73-repo/blob/main/docs/project-hosting-standard.md). Keep the [project index](projects/README.md), [catalog data](projects/catalog.json), and [review roles](.roles/ROLE.md) in sync. Record the validation command, source revision, result, and outstanding evidence for changed public contracts.
+
+## Workbench acceptance
+
+Apply [CHARTER's workbench contract](https://github.com/giodl73-repo/CHARTER/blob/main/contracts/workbenches.md)
+to the suite. Record the fixture, public route, source and release revisions,
+expected result, commands, observed evidence, and remaining checks in the
+owning project's acceptance record.
+
+- Open the launcher and standalone route at mobile width, then use the
+  keyboard to run the project task after its runtime is ready.
+- Reproduce a supported failure, check that stale output is unavailable,
+  and recover with corrected input. Compare a current download with the
+  native result.
+- For a connected task, verify the receiving tool on the same source or
+  artifact. Identify its format, any manual transfer, and what the receiver
+  selects or preserves.
+
+The [MDPATH acceptance record](projects/acceptance/mdpath.md) demonstrates
+address recovery and the manual source handoff to MDCROP. For a CLI or
+source-only task, record equivalent evidence through its owning entry point.
