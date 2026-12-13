@@ -91,3 +91,12 @@ document task flow to the existing project workbenches. Ran
 `cargo +1.95.0 run --locked --manifest-path tools/mdkit/Cargo.toml -- build docs/guides/proof-rendering.source.md -o <temporary HTML path>`
 on Windows and verified the heading in the rendered page. The screenshot shows
 that output.
+
+## CHARTER workbench acceptance pilot
+
+On MDKIT base `5201c1a`, the [integration contract](../../../PROJECT_INTEGRATION.md#workbench-acceptance)
+adds release evidence for real browser tasks, recovery, exact downloads,
+and any receiving tool. The [MDPATH record](../../../projects/acceptance/mdpath.md#field-notes-handoff)
+captures stale-address recovery and the field notes passed to MDCROP.
+All five projects passed native CHARTER membership and launcher catalog
+parity. The MDKIT routes retain the launcher's `mdview` key.
