@@ -2,6 +2,12 @@ const $ = id => document.getElementById(id);
 $('static-help').hidden = true;
 let worker, generation = 0, revision = 0, serial = 0, active = null;
 let ready = false, busy = false, startupTimer, computeTimer, result = null, canonical = null;
+let launcherState;
+function notifyLauncher(state) {
+  if (window.parent === window || launcherState === state) return;
+  launcherState = state;
+  window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'MDCROP',state},location.origin);
+}
 function controls() {
   $('run').disabled = !ready || busy;
   for (const id of ['download','report-download','request-download']) $(id).disabled = !result;
@@ -21,7 +27,7 @@ function engineError(message, detail = '') {
   clearTimeout(startupTimer); clearTimeout(computeTimer); worker?.terminate(); worker = null;
   diagnostic({kind:'engine',message,...(detail ? {detail} : {})});
   $('status').textContent = 'Engine unavailable. Your controls are retained; fixture and source downloads still work.';
-  $('retry').hidden = false; controls();
+  $('retry').hidden = false; controls(); notifyLauncher('error');
 }
 function invalidate() {
   revision++; clearResults(); $('error').hidden = true;
@@ -93,7 +99,7 @@ function start() {
     try { response = JSON.parse(data.canonical); } catch { engineError('The Rust worker returned an unreadable response.'); return; }
     if (!response.ok) { diagnostic(response.diagnostic); $('status').textContent = 'Fix the controls and explore again.'; controls(); return; }
     result = {...response,request:submitted.request}; canonical = data.canonical;
-    render(response); $('status').textContent = 'Selection complete. Results reflect the current controls.'; controls();
+    render(response); $('status').textContent = 'Selection complete. Results reflect the current controls.'; controls(); notifyLauncher('ready');
   };
 }
 function download(name,value) {

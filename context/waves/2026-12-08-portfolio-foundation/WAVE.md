@@ -109,3 +109,11 @@ runtime errors report failure. A typed stale-address result keeps the
 launcher ready and clears the stale content download. The embedded test
 forces startup failure, retries by keyboard, and exercises stale-address
 recovery and exact report and content downloads.
+
+## MDCROP launcher readiness
+
+The [MDCROP acceptance record](../../../projects/acceptance/mdcrop.md)
+covers readiness after the first exportable result, keyboard retry,
+invalid-budget rejection, and byte-identical reset. The host stages the
+reviewed source and verifies its original native and browser suites
+before NETWORK registers the published workbench.
