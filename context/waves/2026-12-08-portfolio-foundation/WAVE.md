@@ -100,3 +100,12 @@ and any receiving tool. The [MDPATH record](../../../projects/acceptance/mdpath.
 captures stale-address recovery and the field notes passed to MDCROP.
 All five projects passed native CHARTER membership and launcher catalog
 parity. The MDKIT routes retain the launcher's `mdview` key.
+
+## MDPATH launcher readiness
+
+MDPATH reports readiness after the current native response resolves a
+document address and the content download is enabled. Fatal startup or
+runtime errors report failure. A typed stale-address result keeps the
+launcher ready and clears the stale content download. The embedded test
+forces startup failure, retries by keyboard, and exercises stale-address
+recovery and exact report and content downloads.

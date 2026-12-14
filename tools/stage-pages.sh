@@ -19,6 +19,7 @@ if [[ "$tree" != "$original_tree" ]]; then
     case "$name" in
         proof) expected=$'Cargo.lock\nCargo.toml\ntests/integration_tests.rs' ;;
         mdcrop) expected=$'Cargo.lock\nCargo.toml\ntools/wasm-probe/Cargo.lock' ;;
+        mdpath) expected=$'tests/browser/launcher-readiness.spec.js\nweb/app.js' ;;
         *) echo "Unexpected change to $name since import" >&2; exit 1 ;;
     esac
     test "$(git diff --name-only "$original_tree" "$tree")" = "$expected"
