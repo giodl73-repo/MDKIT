@@ -1,13 +1,19 @@
 const $=id=>document.getElementById(id),examples=JSON.parse($('examples-data').textContent);
 $('static-help').hidden=true;
 let worker,epoch=0,revision=0,serial=0,active=null,ready=false,busy=false,startupTimer,computeTimer,canonical=null,result=null,fileToken=0,fileTimer,reading=false,original=null;
+let launcherState;
+function reportLauncherState(state){
+ if(window.parent===window||launcherState===state)return;
+ launcherState=state;
+ window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'MDPATH',state},location.origin);
+}
 function controls(){$('run').disabled=!ready||busy||reading;$('report-download').disabled=!canonical;$('content-download').disabled=!result?.ok;$('original-download').disabled=!$('markdown').value&&original===null;}
 function clear(){canonical=result=null;$('results').hidden=true;$('error').hidden=true;controls();}
 function invalidate(){revision++;clear();if(ready)$('status').textContent=busy?'Inputs changed; waiting for the previous resolution.':'Inputs changed. Resolve again.';}
 function cancelFile(){fileToken++;reading=false;clearTimeout(fileTimer);}
 function edit(id){cancelFile();if(id==='markdown')original=null;invalidate();}
 function diagnostic(phase,detail){$('error').hidden=false;$('error-title').textContent=phase+' needs attention';$('error-message').textContent=detail.message;$('diagnostic').textContent=JSON.stringify(detail,null,2);}
-function engineError(message){epoch++;worker?.terminate();worker=null;ready=busy=false;active=null;clearTimeout(startupTimer);clearTimeout(computeTimer);clear();diagnostic('Engine',{message});$('retry').hidden=false;$('status').textContent='Engine unavailable. Inputs and independent downloads are retained.';controls();}
+function engineError(message){epoch++;worker?.terminate();worker=null;ready=busy=false;active=null;clearTimeout(startupTimer);clearTimeout(computeTimer);clear();diagnostic('Engine',{message});$('retry').hidden=false;$('status').textContent='Engine unavailable. Inputs and independent downloads are retained.';controls();reportLauncherState('error');}
 function request(){return JSON.stringify({markdown:$('markdown').value,path:$('path').value,uri:$('uri').value});}
 function resolve(){
  if(!ready||busy||reading)return;clear();const text=request();if(new TextEncoder().encode(text).length>1048576){diagnostic('Request',{message:'Current request exceeds 1 MiB UTF-8.'});return;}
@@ -27,6 +33,7 @@ function start(){
   try{result=JSON.parse(data.canonical);}catch{engineError('The worker returned an unreadable report.');return;}canonical=data.canonical;
   if(!result.ok){diagnostic(result.phase,result.diagnostic);$('status').textContent='Inspect the typed error, then adjust the address or document.';controls();return;}
   const resolved=result.resolved;$('element-type').textContent=resolved.element_type+(resolved.kind?' · '+resolved.kind:'');$('location').textContent=`${resolved.file} · source lines ${resolved.line_start}–${resolved.line_end}`;$('label').textContent=`Label: ${resolved.label??'none'} · Section: ${resolved.section_heading??'none'}`;$('content').textContent=resolved.content;$('address').textContent=JSON.stringify({address:result.address,document:result.document},null,2);$('results').hidden=false;$('status').textContent='Resolved using the supplied document and default classifier.';controls();
+  reportLauncherState('ready');
  };
 }
 function download(name,text,type='application/json'){const url=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
