@@ -1,13 +1,15 @@
 # MDPORT membership and acceptance
 
-The host owns this record. Follow the [project entry point](../mdport/README.md)
-and use the project review panel for verification and readiness decisions.
+Open the [shared launcher](https://giodl73-repo.github.io/NETWORK/?portfolio=mdview&project=MDPORT)
+or the [standalone inspector](https://giodl73-repo.github.io/MDKIT/mdport/).
+The [project README](../mdport/README.md) describes the record format and native inspector.
 
-| Requirement | Fixture and exact steps | Expected outcome | Observed outcome and evidence |
-|---|---|---|---|
-| One useful task | Open the bundled mdport.v1 example and download compact JSON. | Ordered sections and provenance remain available in the exported record. | Pending task and recovery replay on this revision. |
-| One failure and recovery | Add an unknown extension field, then restore the bundled example. | Compact export is disabled for the extension and available again after restoration. | Pending. |
+| Check | Fixture and observed outcome |
+|---|---|
+| First useful result | Inspect the bundled record. The launcher reports readiness after the compact export is available. The export contains two ordered sections and two references. |
+| Startup recovery | Force a WASM fetch failure and retry by keyboard. The launcher reports the startup failure and then readiness after the report is restored. |
+| Extension preservation | Add an unknown extension, submit, and inspect the warning. The compact export is disabled and the original input remains downloadable. Reset and inspect to reproduce the first compact export byte for byte. |
 
-Tested revision: Pending.
-Reviewer and review date: Pending.
-Decision and open evidence: Initial membership record. Complete any pending replay before making a readiness claim.
+The [embedded test](../mdport/tests/browser/launcher-readiness.spec.js)
+covers readiness and recovery. The [published provenance](https://giodl73-repo.github.io/MDKIT/mdport/provenance.json)
+identifies the staged source.

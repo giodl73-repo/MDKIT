@@ -4,6 +4,12 @@ const initial = $('record').defaultValue;
 let worker, generation = 0, revision = 0, serial = 0, active = null;
 let ready = false, busy = false, reading = false, startupTimer, computeTimer;
 let result = null, fileSerial = 0, originalFileText = null;
+let launcherState;
+function notifyLauncher(state) {
+  if (window.parent === window || launcherState === state) return;
+  launcherState = state;
+  window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'MDPORT',state},location.origin);
+}
 function controls() {
   $('run').disabled = !ready || busy || reading;
   $('download').disabled = !result?.canonical;
@@ -24,7 +30,7 @@ function engineError(message, detail = '') {
   clearTimeout(startupTimer); clearTimeout(computeTimer); worker?.terminate(); worker = null;
   diagnostic({ kind:'engine', message, ...(detail ? {detail} : {}) });
   $('status').textContent = 'Engine unavailable. Your draft is retained; source and original input downloads still work.';
-  $('retry').hidden = false; controls();
+  $('retry').hidden = false; controls(); notifyLauncher('error');
 }
 function invalidate({ preserveOriginal = false } = {}) {
   if (!preserveOriginal) originalFileText = null;
@@ -93,6 +99,7 @@ function start() {
     showSection();
     $('sizes').textContent = `Input: ${response.input_bytes.toLocaleString()} UTF-8 bytes.${response.canonical ? ` Native compact export: ${response.canonical_bytes.toLocaleString()} bytes.` : ' Compact export unavailable for this record.'}`;
     $('status').textContent = 'Inspection complete. Results reflect the current input.'; controls();
+    if (response.canonical) notifyLauncher('ready');
   };
 }
 function download(name,text) {
