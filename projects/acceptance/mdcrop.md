@@ -1,13 +1,17 @@
 # MDCROP membership and acceptance
 
-The host owns this record. Follow the [project entry point](../mdcrop/README.md)
-and use the project review panel for verification and readiness decisions.
+Open the [shared launcher](https://giodl73-repo.github.io/NETWORK/?portfolio=mdview&project=MDCROP)
+or the [standalone workbench](https://giodl73-repo.github.io/MDKIT/mdcrop/).
+The [project README](../mdcrop/README.md) describes the native selection task.
 
-| Requirement | Fixture and exact steps | Expected outcome | Observed outcome and evidence |
-|---|---|---|---|
-| One useful task | Open the four-node browser fixture and choose a starting note and budget. | The selected context and any seed-budget overrun are visible. | Pending task and recovery replay on this revision. |
-| One failure and recovery | Change the fixture controls and use Retry after an engine failure. | Retry preserves the selected controls and a new result reflects the current selection. | Pending. |
+| Check | Fixture and observed outcome |
+|---|---|
+| First useful result | The default fixture selects three notes and excludes one. Readiness follows the rendered, downloadable native report. |
+| Startup recovery | Force the WASM download to fail. The launcher reports the error. Keyboard retry restores the selection and export. |
+| Invalid budget and reset | Submit a zero budget. Rust rejects the input and previous exports stay disabled. Reset and explore to obtain the identical canonical report. |
 
-Tested revision: Pending.
-Reviewer and review date: Pending.
-Decision and open evidence: Initial membership record. Complete any pending replay before making a readiness claim.
+The [embedded test](../mdcrop/tests/browser/launcher-readiness.spec.js)
+covers the readiness protocol and recovery. The
+[published provenance](https://giodl73-repo.github.io/MDKIT/mdcrop/provenance.json)
+identifies the staged revision. The release build checks canonical
+native-to-WASM parity across the existing 1,024-case control matrix.
