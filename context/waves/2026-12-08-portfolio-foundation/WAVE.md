@@ -117,3 +117,10 @@ covers readiness after the first exportable result, keyboard retry,
 invalid-budget rejection, and byte-identical reset. The host stages the
 reviewed source and verifies its original native and browser suites
 before NETWORK registers the published workbench.
+
+## MDPORT launcher readiness
+
+The [MDPORT acceptance record](../../../projects/acceptance/mdport.md)
+covers readiness after the first compact export, keyboard retry, and exact
+recovery after an extension disables compact serialization. MDKIT
+publishes the tested producer before NETWORK enables readiness.
