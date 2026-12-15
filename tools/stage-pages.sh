@@ -17,7 +17,7 @@ tree="$(git rev-parse "HEAD:projects/$name")"
 original_tree="$(git rev-parse "$revision^{tree}")"
 if [[ "$tree" != "$original_tree" ]]; then
     case "$name" in
-        proof) expected=$'Cargo.lock\nCargo.toml\ntests/integration_tests.rs' ;;
+        proof) expected=$'Cargo.lock\nCargo.toml\ntests/browser/launcher-readiness.spec.js\ntests/integration_tests.rs\nweb/app.js\nweb/index.html' ;;
         mdcrop) expected=$'Cargo.lock\nCargo.toml\ntests/browser/launcher-readiness.spec.js\ntools/wasm-probe/Cargo.lock\nweb/app.js' ;;
         slice) expected=$'tests/browser/launcher-readiness.spec.js\nweb/app.js' ;;
         mdport) expected=$'tests/browser/launcher-readiness.spec.js\nweb/app.js' ;;

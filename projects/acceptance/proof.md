@@ -12,3 +12,12 @@ Tested revision: 0ac01cf37448235360910def1d8e31c6288780b5
 Environment and tool versions: Windows, Rust 1.95.0, locked PROOF CLI. Recovered SHA-256 a6c6f86e043dabf110a0f62b99c48181d72dfb341cfa6b6c9126a89c53faf3be.
 Reviewer and review date: Integrating agent, 2026-12-09.
 Decision and open evidence: The formatting and recovery replay passed. Fresh-reader validation remains pending.
+
+## Browser readiness
+
+The [launcher](https://giodl73-repo.github.io/NETWORK/?portfolio=mdview&project=PROOF)
+reports readiness after the first native check renders and makes HTML and
+JSON available. The [embedded browser test](../proof/tests/browser/launcher-readiness.spec.js)
+blocks WASM startup, retries by keyboard, and verifies that an oversized
+draft disables generated exports while Markdown remains available.
+Restoring the original draft reproduces the HTML bytes.
