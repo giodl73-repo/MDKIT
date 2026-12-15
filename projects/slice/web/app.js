@@ -7,6 +7,12 @@ let ready = false, busy = false, reading = false, startupTimer, computeTimer;
 let result = null, canonical = null, expressionOffset = null, fileSerial = 0;
 const STARTUP_MS = 12000, COMPUTE_MS = 10000;
 
+let launcherState;
+function notifyLauncher(state) {
+  if (window.parent === window || launcherState === state) return;
+  launcherState = state;
+  window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'SLICE',state},location.origin);
+}
 function controls() {
   $('run').disabled = !ready || busy || reading;
   $('download').disabled = !result;
@@ -42,6 +48,7 @@ function engineError(message, detail = '') {
   $('status').textContent = 'Engine unavailable. Your drafts are retained; source downloads still work.';
   $('retry').hidden = false;
   controls();
+  notifyLauncher('error');
 }
 function invalidate() {
   revision++;
@@ -111,7 +118,7 @@ function start() {
     $('explain').textContent = JSON.stringify(response.explain, null, 2);
     $('requirements').textContent = response.requirements ? JSON.stringify(response.requirements, null, 2) : 'No typed catalog supplied. Add a catalog to inspect typed field requirements.';
     $('status').textContent = 'Query complete. Results reflect the current inputs.';
-    controls();
+    controls(); notifyLauncher('ready');
   };
 }
 function download(name, text) {
