@@ -124,3 +124,9 @@ The [MDPORT acceptance record](../../../projects/acceptance/mdport.md)
 covers readiness after the first compact export, keyboard retry, and exact
 recovery after an extension disables compact serialization. MDKIT
 publishes the tested producer before NETWORK enables readiness.
+
+## SLICE launcher readiness
+
+The [SLICE acceptance record](../../../projects/acceptance/slice.md)
+covers the first exportable native query, keyboard retry after startup
+failure, and exact report recovery after a rejected expression.
