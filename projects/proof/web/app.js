@@ -5,6 +5,13 @@ const draftKey = 'proof-workbench-draft-v1';
 const savedLimit = 1024 * 1024;
 let id = 0, result = null, ready = false, failed = false, previewURL = null;
 let undoSource = null, timer = null, worker = null, fileRequest = 0;
+let launcherState;
+function notifyLauncher(state) {
+  if (window.parent === window || launcherState === state) return;
+  launcherState = state;
+  window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'PROOF',state},location.origin);
+}
+let startupTimer;
 const retiredURLs = new Set();
 const generatedDownloads = ['html', 'json'];
 const bytes = text => new TextEncoder().encode(text).length;
@@ -304,28 +311,51 @@ $('insert-chart').onclick = () => {
 $('download-chart').onclick = () => generatedChart && download(generatedChart.markdown, 'chart.md', 'text/markdown');
 $('download-data').onclick = () => attachment?.fields && download(attachment.content, attachment.name, 'text/plain');
 $('download-binding').onclick = () => generatedChart && download(JSON.stringify(generatedChart.binding,null,2), 'chart-binding.json', 'application/json');
-function workerFailed() { clearAttachment('Rust data tools unavailable. Markdown editing and download still work.'); $('attach-data').disabled = true; $('sample-data').disabled = true; failed = true; ready = false; clearTimeout(timer); invalidate(); }
-try {
-  worker = new Worker('worker.js', {type: 'module'});
-  worker.onerror = workerFailed;
-  worker.onmessage = ({data}) => {
-    if (data.ready) { ready = true; $('attach-data').disabled = false; $('sample-data').disabled = false; $('data-status').textContent = 'Attach a local data file or try the sample.'; check(); return; }
-    if (data.type) { dataReply(data); return; }
-    if (data.id !== id) return;
-    if (data.error) { $('status').textContent = data.error; return; }
-    result = data.result;
-    generatedDownloads.forEach(key => $(key).disabled = false);
-    $('status').textContent = `Rust checked this document · ${result.diagnostics.length} diagnostic${result.diagnostics.length === 1 ? '' : 's'}`;
-    renderFindings(result.diagnostics);
-    renderOutline(result.outline);
-    $('held').replaceChildren(...result.unassessed.map(text => { const li = document.createElement('li'); li.textContent = text; return li; }));
-    if (previewURL) retiredURLs.add(previewURL);
-    previewURL = URL.createObjectURL(new Blob([result.html], {type: 'text/html'}));
-    $('preview').onload = () => { for (const url of retiredURLs) URL.revokeObjectURL(url); retiredURLs.clear(); };
-    $('preview').src = previewURL; $('preview').hidden = $('view').value !== 'html';
-    $('terminal').textContent = result.terminal;
-  };
-} catch { workerFailed(); }
+function workerFailed() {
+  clearTimeout(startupTimer);
+  clearTimeout(timer);
+  worker?.terminate();
+  worker = null;
+  ready = false;
+  failed = true;
+  clearAttachment('Rust data tools unavailable. Markdown editing and download still work.');
+  $('attach-data').disabled = true;
+  $('sample-data').disabled = true;
+  invalidate();
+  $('retry').hidden = false;
+  notifyLauncher('error');
+}
+
+function startEngine() {
+  $('retry').hidden = true;
+  failed = false; ready = false; invalidate();
+  try {
+    const active = new Worker('worker.js', {type: 'module'});
+    worker = active;
+    startupTimer = setTimeout(() => { if (worker === active) workerFailed(); }, 15000);
+    active.onerror = () => { if (worker === active) workerFailed(); };
+    active.onmessage = ({data}) => {
+      if (worker !== active) return;
+      if (data.ready) { clearTimeout(startupTimer); ready = true; $('attach-data').disabled = false; $('sample-data').disabled = false; $('data-status').textContent = 'Attach a local data file or try the sample.'; check(); return; }
+      if (data.type) { dataReply(data); return; }
+      if (data.id !== id) return;
+      if (data.error) { $('status').textContent = data.error; return; }
+      result = data.result;
+      generatedDownloads.forEach(key => $(key).disabled = false);
+      $('status').textContent = `Rust checked this document · ${result.diagnostics.length} diagnostic${result.diagnostics.length === 1 ? '' : 's'}`;
+      renderFindings(result.diagnostics);
+      renderOutline(result.outline);
+      $('held').replaceChildren(...result.unassessed.map(text => { const li = document.createElement('li'); li.textContent = text; return li; }));
+      if (previewURL) retiredURLs.add(previewURL);
+      previewURL = URL.createObjectURL(new Blob([result.html], {type: 'text/html'}));
+      $('preview').onload = () => { for (const url of retiredURLs) URL.revokeObjectURL(url); retiredURLs.clear(); };
+      $('preview').src = previewURL; $('preview').hidden = $('view').value !== 'html';
+      $('terminal').textContent = result.terminal;
+      notifyLauncher('ready');
+    };
+  } catch { workerFailed(); }
+}
+$('retry').onclick = startEngine;
 $('source').addEventListener('input', edited);
 $('source').addEventListener('scroll', sourceAids);
 $('load').onclick = () => replaceSource(examples[$('example').value], 'Example loaded. Undo source change restores your previous source.');
@@ -393,3 +423,4 @@ try {
 } catch { notice('Shared source or local recovery unavailable. An example is loaded; existing saved drafts were kept.'); }
 window.addEventListener('resize', sourceAids);
 pane('source'); sourceAids();
+startEngine();

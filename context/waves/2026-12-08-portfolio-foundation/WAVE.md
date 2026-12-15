@@ -130,3 +130,11 @@ publishes the tested producer before NETWORK enables readiness.
 The [SLICE acceptance record](../../../projects/acceptance/slice.md)
 covers the first exportable native query, keyboard retry after startup
 failure, and exact report recovery after a rejected expression.
+
+## PROOF launcher readiness
+
+PROOF reports readiness after rendering and enabling the first native
+HTML and JSON exports. A fatal startup error surfaces in the launcher.
+Keyboard retry restarts Rust with the current source. The
+[acceptance record](../../../projects/acceptance/proof.md) covers
+the oversized-input check and byte-identical HTML recovery.
