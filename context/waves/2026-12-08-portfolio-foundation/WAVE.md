@@ -125,6 +125,11 @@ covers readiness after the first compact export, keyboard retry, and exact
 recovery after an extension disables compact serialization. MDKIT
 publishes the tested producer before NETWORK enables readiness.
 
+The December 15 published-launcher replay at mobile width verified a WASM
+startup failure, keyboard retry, original JSON preservation after an unknown
+extension, and byte-identical compact export after reset. The acceptance
+record includes the export hash, staged provenance, and source ZIP comparison.
+
 ## SLICE launcher readiness
 
 The [SLICE acceptance record](../../../projects/acceptance/slice.md)
