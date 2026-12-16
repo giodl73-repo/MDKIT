@@ -31,3 +31,7 @@ versions, and SHA-256 hashes for the ZIP, WASM, and JavaScript bindings.
 The host release checks that the build used its clean staged tree. The
 browser suite downloads the published paths from the staged site and
 checks their hashes against the receipt.
+
+## Published runtime replay
+
+At MDKIT `00480767f941b118aa682b0b9bd343ce7f56211d`, the [published receipt](https://giodl73-repo.github.io/MDKIT/proof/provenance.json) matched the exact project tree. The source ZIP, WASM, and JavaScript matched their SHA-256 digests. TRACKER's `scripts/check-workbench-ux.cjs` passed at 390 × 844 and 1280 × 900 CSS pixels.

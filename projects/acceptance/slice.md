@@ -35,3 +35,16 @@ matched the corresponding files under `projects/slice` at revision
 `563d9818325e28dfd09ad6b77d6de8a85a7674b2` byte for byte.
 From `projects/slice` at that revision,
 `cargo test --locked --workspace --all-features` passed all 45 tests.
+
+## Current fixture acceptance
+
+| Requirement | Fixture and steps | Expected outcome | Observed outcome and evidence |
+|---|---|---|---|
+| One useful task | Run the bundled selector `status eq 'ready' and score ge 6` and download its report. | The query returns the matching rows. | The selector returned two matches. |
+| One failure and recovery | Submit the incomplete selector `(`, then reset and rerun by keyboard. | The prior matches and report disappear and reset recovers the initial bytes. | The engine reported `expected field path at byte 1`, disabled export, and restored the report after reset. |
+
+Tested revision: MDKIT `00480767f941b118aa682b0b9bd343ce7f56211d`.
+Reviewer and review date: Automated Chromium replay, December 16, 2026 UTC.
+Decision and open evidence: The launcher reported the injected WASM startup failure, kept the download disabled, and recovered the exact standalone export after keyboard retry. This acceptance covers the shipped fixture.
+
+At MDKIT `00480767f941b118aa682b0b9bd343ce7f56211d`, the [published receipt](https://giodl73-repo.github.io/MDKIT/slice/provenance.json) matched the exact project tree. The source ZIP, WASM, and JavaScript matched their SHA-256 digests. TRACKER's `scripts/check-workbench-ux.cjs` passed at 390 × 844 and 1280 × 900 CSS pixels.

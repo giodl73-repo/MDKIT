@@ -54,3 +54,7 @@ resolved-text download matched the native report and the original Markdown
 download matched the shared fixture. Reproduce with TRACKER's
 `node scripts/check-workbench-ux.cjs <path-to-playwright>` using Playwright
 1.63.0 at 390 by 844 CSS pixels.
+
+## Published runtime replay
+
+At MDKIT `00480767f941b118aa682b0b9bd343ce7f56211d`, the [published receipt](https://giodl73-repo.github.io/MDKIT/mdpath/provenance.json) matched the exact project tree. The source ZIP, WASM, and JavaScript matched their SHA-256 digests. TRACKER's `scripts/check-workbench-ux.cjs` passed at 390 × 844 and 1280 × 900 CSS pixels.

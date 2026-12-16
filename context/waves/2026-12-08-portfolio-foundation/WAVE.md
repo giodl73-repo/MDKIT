@@ -159,3 +159,12 @@ publishing, MDKIT verifies the clean staged commit, every source ZIP member,
 and the public license against that tree. Each workbench's
 `provenance.json` records the Git tree and SHA-256 hashes for the source ZIP,
 deployed WASM, and JavaScript bindings alongside its existing project data.
+
+## MDKIT project acceptance replay
+
+At `00480767`, all five browser workflows passed at mobile and desktop
+widths. Each live receipt matched its MDKIT project tree, and the source
+ZIP, WASM, and JavaScript matched the listed SHA-256 digests. The MDCROP,
+MDPORT, and SLICE records now include their primary task, recovery
+result, and exact tested revision. The CHARTER audit cleared all 15
+missing items and all five project membership checks passed.
