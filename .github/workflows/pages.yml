@@ -7,6 +7,7 @@ on:
     paths:
       - .github/workflows/pages.yml
       - tools/stage-pages.sh
+      - tools/qualify-pages-receipt.py
       - projects/proof/**
       - projects/mdcrop/**
       - projects/mdpath/**
