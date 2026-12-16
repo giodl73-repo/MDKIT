@@ -5,6 +5,7 @@ import json
 import shutil
 import subprocess
 from pathlib import Path
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,7 +24,11 @@ def write_provenance(output, version):
     tree = command_text("git", "rev-parse", f"{commit}:{prefix}" if prefix else f"{commit}^{{tree}}")
     dirty = bool(command_text("git", "status", "--porcelain", "--untracked-files=no", "--", "."))
     archive = output / "source.zip"
-    run("git", "archive", "--format=zip", "-o", str(archive), tree)
+    repo = command_text("git", "rev-parse", "--show-toplevel")
+    run("git", "-C", repo, "archive", "--format=zip", "-o", str(archive), tree)
+    with ZipFile(archive) as source:
+        if not {"Cargo.lock", "LICENSE", "web/index.html"}.issubset(source.namelist()):
+            raise ValueError("Source archive is missing required build or license files")
     paths = ("source.zip", "pkg/proof_web_bg.wasm", "pkg/proof_web.js")
     receipt = {
         "schema": "proof.pages-build.v1",
