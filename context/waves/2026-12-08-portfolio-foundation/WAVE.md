@@ -151,3 +151,11 @@ HTML and JSON exports. A fatal startup error surfaces in the launcher.
 Keyboard retry restarts Rust with the current source. The
 [acceptance record](../../../projects/acceptance/proof.md) covers
 the oversized-input check and byte-identical HTML recovery.
+
+## Shared Pages build receipts
+
+The host stages each workbench from its reviewed project tree. Before
+publishing, MDKIT verifies the clean staged commit, every source ZIP member,
+and the public license against that tree. Each workbench's
+`provenance.json` records the Git tree and SHA-256 hashes for the source ZIP,
+deployed WASM, and JavaScript bindings alongside its existing project data.

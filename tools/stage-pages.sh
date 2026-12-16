@@ -61,7 +61,6 @@ case "$name" in
         cargo test --locked -p proof-core -p proof-web -p proof-math -p proof-canvas
         cargo clippy --locked -p proof-core -p proof-web -p proof-math -p proof-canvas --all-targets -- -D warnings
         python tools/build-pages.py
-        python -c 'import json, sys; receipt = json.load(open("dist/PROOF/provenance.json")); assert not receipt["dirty"] and receipt["tree"] == sys.argv[1] and receipt["commit"] == sys.argv[2]' "$tree" "$revision"
         npm run test:pages
         ;;
     mdcrop)
@@ -71,7 +70,6 @@ case "$name" in
         cargo clippy --locked -p mdcrop-web --all-features --all-targets -- -D warnings
         cargo clippy --locked -p mdcrop-web --lib --features wasm --target wasm32-unknown-unknown -- -D warnings
         python -B tools/build-pages.py
-        python -c "import json; assert not json.load(open('dist/MDCROP/provenance.json'))['dirty']"
         npm run test:pages
         ;;
     mdpath)
@@ -86,7 +84,6 @@ case "$name" in
         cargo clippy --locked --manifest-path web/adapter/Cargo.toml --all-features --all-targets -- -D warnings
         cargo clippy --locked --manifest-path web/adapter/Cargo.toml --lib --features wasm --target wasm32-unknown-unknown -- -D warnings
         python -B tools/build-pages.py
-        python -c "import json; assert not json.load(open('dist/MDPATH/provenance.json'))['dirty']"
         npm run test:pages
         ;;
     mdport)
@@ -95,7 +92,6 @@ case "$name" in
         cargo clippy --locked --workspace --all-features --all-targets -- -D warnings
         cargo clippy --locked -p mdport-web --lib --features wasm --target wasm32-unknown-unknown -- -D warnings
         python -B tools/build-pages.py
-        python -c "import json; assert not json.load(open('dist/MDPORT/provenance.json'))['dirty']"
         npm run test:pages
         ;;
     slice)
@@ -104,10 +100,10 @@ case "$name" in
         cargo clippy --locked --workspace --all-features --all-targets -- -D warnings
         cargo clippy --locked -p slice-web --lib --features wasm --target wasm32-unknown-unknown -- -D warnings
         python -B tools/build-pages.py
-        python -c "import json; assert not json.load(open('dist/SLICE/provenance.json'))['dirty']"
         npm run test:pages
         ;;
 esac
 
+python "$root/tools/qualify-pages-receipt.py" "dist/${name^^}" "$name" "$tree" "$revision"
 mkdir -p "$root/target/pages/$name"
 cp -a "dist/${name^^}/." "$root/target/pages/$name/"
