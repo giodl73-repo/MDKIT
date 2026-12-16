@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: giodl73-repo/CHARTER
-          ref: a6d019694d8c7fced17c5fe73ae93d9f1f36cf58
+          ref: 7c5369661bddfa9ec5a669ec44f81b7cc8c7bd13
           path: .charter-checker
           persist-credentials: false
       - name: Validate catalog membership
