@@ -21,3 +21,13 @@ JSON available. The [embedded browser test](../proof/tests/browser/launcher-read
 blocks WASM startup, retries by keyboard, and verifies that an oversized
 draft disables generated exports while Markdown remains available.
 Restoring the original draft reproduces the HTML bytes.
+
+## Release source and toolchain
+
+The workbench links to its [committed source ZIP](https://giodl73-repo.github.io/MDKIT/proof/source.zip)
+and [build receipt](https://giodl73-repo.github.io/MDKIT/proof/provenance.json).
+The receipt records the staged commit and tree, Rust and wasm-bindgen
+versions, and SHA-256 hashes for the ZIP, WASM, and JavaScript bindings.
+The host release checks that the build used its clean staged tree. The
+browser suite downloads the published paths from the staged site and
+checks their hashes against the receipt.

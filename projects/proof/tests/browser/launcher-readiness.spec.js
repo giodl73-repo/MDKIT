@@ -1,5 +1,22 @@
 import {test, expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+
+test('published source and engine match the linked build receipt', async ({page, request}) => {
+ await page.goto('/PROOF/');
+ await expect(page.getByRole('link', {name:'Committed Rust source ZIP'})).toHaveAttribute('href', 'source.zip');
+ await expect(page.getByRole('link', {name:'Build provenance'})).toHaveAttribute('href', 'provenance.json');
+ const response=await request.get('/PROOF/provenance.json');
+ expect(response.ok()).toBe(true);
+ const receipt=await response.json();
+ expect(receipt.schema).toBe('proof.pages-build.v1');
+ expect(receipt.tree).toMatch(/^[0-9a-f]{40}$/);
+ for(const path of ['source.zip', 'pkg/proof_web_bg.wasm', 'pkg/proof_web.js']){
+  const artifact=await request.get('/PROOF/'+path);
+  expect(artifact.ok()).toBe(true);
+  expect(createHash('sha256').update(await artifact.body()).digest('hex')).toBe(receipt.sha256[path]);
+ }
+});
 
 test('embedded document validation reports failure and readiness and restores the reset export', async ({page}) => {
  await page.setViewportSize({width:390, height:844});
