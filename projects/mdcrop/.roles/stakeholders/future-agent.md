@@ -1,7 +1,7 @@
 ---
 name: Future Agent
 slug: future-agent
-tier: stakeholder
+tier: stakeholders
 primary_concern: resumable context workflows
 ---
 

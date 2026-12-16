@@ -1,5 +1,7 @@
 ---
 name: pixel
+slug: pixel
+tier: parliament
 version: "1.0"
 archetype: ascii-art-analyst
 

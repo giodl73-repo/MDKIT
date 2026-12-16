@@ -1,7 +1,7 @@
 ---
 name: Mdport Pack Consumer
 slug: mdport-pack-consumer
-tier: stakeholder
+tier: stakeholders
 primary_concern: portable metadata selectors
 ---
 

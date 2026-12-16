@@ -1,5 +1,7 @@
 ---
 name: PRESS
+slug: press
+tier: editorial
 title: Word Processor Expert
 focus: Document authoring experience, publishing conventions, author friction
 ---

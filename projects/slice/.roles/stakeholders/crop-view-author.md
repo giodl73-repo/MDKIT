@@ -1,7 +1,7 @@
 ---
 name: MDCROP View Author
 slug: mdcrop-view-author
-tier: stakeholder
+tier: stakeholders
 primary_concern: reusable metadata and frontmatter predicates
 ---
 

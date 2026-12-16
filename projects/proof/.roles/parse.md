@@ -1,5 +1,7 @@
 ---
 name: parse
+slug: parse
+tier: parliament
 version: "1.0"
 archetype: algorithm-correctness
 

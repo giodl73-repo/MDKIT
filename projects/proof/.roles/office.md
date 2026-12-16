@@ -1,5 +1,7 @@
 ---
 name: OFFICE
+slug: office
+tier: editorial
 title: OOXML Package Reviewer
 focus: Native DOCX/PPTX package correctness, editability, relationships, and XML-level validation
 ---

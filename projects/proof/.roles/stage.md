@@ -1,5 +1,7 @@
 ---
 name: STAGE
+slug: stage
+tier: editorial
 title: Presentation Designer
 focus: Slide structure, visual rhythm, information delivery, presentation conventions
 ---

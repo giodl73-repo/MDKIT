@@ -1,5 +1,7 @@
 ---
 name: BOOK
+slug: book
+tier: editorial
 title: Technical Writer
 focus: Documentation toolchain conventions, author workflow, information architecture
 ---

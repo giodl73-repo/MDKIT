@@ -1,5 +1,7 @@
 ---
 name: source
+slug: source
+tier: parliament
 version: "1.0"
 archetype: source-target-document-model
 

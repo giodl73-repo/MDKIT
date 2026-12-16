@@ -1,7 +1,7 @@
 ---
 name: RAG Builder
 slug: rag-builder
-tier: stakeholder
+tier: stakeholders
 primary_concern: better context before LLM calls
 ---
 

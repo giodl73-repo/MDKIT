@@ -1,7 +1,7 @@
 ---
 name: PROOF Publisher
 slug: proof-publisher
-tier: stakeholder
+tier: stakeholders
 primary_concern: generated documentation health
 ---
 

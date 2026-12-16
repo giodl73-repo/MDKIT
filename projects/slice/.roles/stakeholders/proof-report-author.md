@@ -1,7 +1,7 @@
 ---
 name: PROOF Report Author
 slug: proof-report-author
-tier: stakeholder
+tier: stakeholders
 primary_concern: report filtering without rendering leakage
 ---
 

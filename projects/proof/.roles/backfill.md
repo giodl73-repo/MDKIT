@@ -1,5 +1,7 @@
 ---
 name: backfill
+slug: backfill
+tier: parliament
 version: "1.0"
 archetype: reverse-adoption-specialist
 ---

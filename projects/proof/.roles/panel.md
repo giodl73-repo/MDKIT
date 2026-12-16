@@ -1,5 +1,7 @@
 ---
 name: PANEL
+slug: panel
+tier: editorial
 title: Dashboard Designer
 focus: Information density, scan path, visual hierarchy, terminal UI conventions
 ---
