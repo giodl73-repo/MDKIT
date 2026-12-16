@@ -118,6 +118,10 @@ invalid-budget rejection, and byte-identical reset. The host stages the
 reviewed source and verifies its original native and browser suites
 before NETWORK registers the published workbench.
 
+The December 15 published-launcher replay confirmed startup and budget
+recovery, exact report parity with the standalone route, and byte parity
+for all 175 files in the public source archive.
+
 ## MDPORT launcher readiness
 
 The [MDPORT acceptance record](../../../projects/acceptance/mdport.md)
