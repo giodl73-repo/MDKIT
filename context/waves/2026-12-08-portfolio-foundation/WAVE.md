@@ -136,6 +136,10 @@ The [SLICE acceptance record](../../../projects/acceptance/slice.md)
 covers the first exportable native query, keyboard retry after startup
 failure, and exact report recovery after a rejected expression.
 
+The December 15 published replay confirmed the same behavior through
+NETWORK at mobile width, matched the standalone report bytes, and verified
+all 109 files in the public source ZIP against the owning tree.
+
 ## PROOF launcher readiness
 
 PROOF reports readiness after rendering and enabling the first native
