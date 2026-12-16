@@ -25,7 +25,7 @@ def write_provenance(output, version):
     dirty = bool(command_text("git", "status", "--porcelain", "--untracked-files=no", "--", "."))
     archive = output / "source.zip"
     repo = command_text("git", "rev-parse", "--show-toplevel")
-    run("git", "-C", repo, "archive", "--format=zip", "-o", str(archive), tree)
+    run("git", "-C", repo, "-c", "core.autocrlf=false", "archive", "--format=zip", "-o", str(archive), tree)
     with ZipFile(archive) as source:
         if not {"Cargo.lock", "LICENSE", "web/index.html"}.issubset(source.namelist()):
             raise ValueError("Source archive is missing required build or license files")
