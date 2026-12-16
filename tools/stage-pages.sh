@@ -17,7 +17,7 @@ tree="$(git rev-parse "HEAD:projects/$name")"
 original_tree="$(git rev-parse "$revision^{tree}")"
 if [[ "$tree" != "$original_tree" ]]; then
     case "$name" in
-        proof) expected=$'Cargo.lock\nCargo.toml\ntests/browser/launcher-readiness.spec.js\ntests/integration_tests.rs\nweb/app.js\nweb/index.html' ;;
+        proof) expected=$'Cargo.lock\nCargo.toml\ntests/browser/launcher-readiness.spec.js\ntests/integration_tests.rs\ntools/build-pages.py\nweb/app.js\nweb/index.html' ;;
         mdcrop) expected=$'Cargo.lock\nCargo.toml\ntests/browser/launcher-readiness.spec.js\ntools/wasm-probe/Cargo.lock\nweb/app.js' ;;
         slice) expected=$'tests/browser/launcher-readiness.spec.js\nweb/app.js' ;;
         mdport) expected=$'tests/browser/launcher-readiness.spec.js\nweb/app.js' ;;
@@ -61,6 +61,7 @@ case "$name" in
         cargo test --locked -p proof-core -p proof-web -p proof-math -p proof-canvas
         cargo clippy --locked -p proof-core -p proof-web -p proof-math -p proof-canvas --all-targets -- -D warnings
         python tools/build-pages.py
+        python -c 'import json, sys; receipt = json.load(open("dist/PROOF/provenance.json")); assert not receipt["dirty"] and receipt["tree"] == sys.argv[1] and receipt["commit"] == sys.argv[2]' "$tree" "$revision"
         npm run test:pages
         ;;
     mdcrop)
