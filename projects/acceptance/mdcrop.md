@@ -35,3 +35,16 @@ The published receipt names staged commit
 0.2.127. All 175 files in the [published source ZIP](https://giodl73-repo.github.io/MDKIT/mdcrop/source.zip)
 matched the corresponding files under `projects/mdcrop` at MDKIT revision
 `c8216cb35ca3f89242acbea4295223723631daa8` byte for byte.
+
+## Current fixture acceptance
+
+| Requirement | Fixture and steps | Expected outcome | Observed outcome and evidence |
+|---|---|---|---|
+| One useful task | Use the default note-selection fixture and download its report. | The fixture selects three notes and excludes one. | The downloaded report recorded three selected notes and one exclusion. |
+| One failure and recovery | Set the budget to zero, submit, then reset and rerun by keyboard. | The invalid budget clears stale results and reset restores the original canonical report. | The native diagnostic reported that budget must be from 1 to 256. The export stayed disabled and reset restored the exact bytes. |
+
+Tested revision: MDKIT `00480767f941b118aa682b0b9bd343ce7f56211d`.
+Reviewer and review date: Automated Chromium replay, December 16, 2026 UTC.
+Decision and open evidence: The launcher reported the injected WASM startup failure, kept the download disabled, and recovered the exact standalone export after keyboard retry. This acceptance covers the shipped fixture.
+
+At MDKIT `00480767f941b118aa682b0b9bd343ce7f56211d`, the [published receipt](https://giodl73-repo.github.io/MDKIT/mdcrop/provenance.json) matched the exact project tree. The source ZIP, WASM, and JavaScript matched their SHA-256 digests. TRACKER's `scripts/check-workbench-ux.cjs` passed at 390 × 844 and 1280 × 900 CSS pixels.

@@ -37,3 +37,16 @@ matched the corresponding files under `projects/mdport` at MDKIT revision
 
 From `projects/mdport` at that revision,
 `cargo test --locked --workspace --all-features` passed all 14 tests.
+
+## Current fixture acceptance
+
+| Requirement | Fixture and steps | Expected outcome | Observed outcome and evidence |
+|---|---|---|---|
+| One useful task | Inspect the bundled record and download the compact JSON. | The record preserves its sections and references. | The compact export included two ordered sections and two references. |
+| One failure and recovery | Add an unknown extension, inspect, then reset and inspect again by keyboard. | The compact export is disabled while the original record remains downloadable. | The original download retained the extension. After reset the compact JSON matched the initial bytes. |
+
+Tested revision: MDKIT `00480767f941b118aa682b0b9bd343ce7f56211d`.
+Reviewer and review date: Automated Chromium replay, December 16, 2026 UTC.
+Decision and open evidence: The launcher reported the injected WASM startup failure, kept the download disabled, and recovered the exact standalone export after keyboard retry. This acceptance covers the shipped fixture.
+
+At MDKIT `00480767f941b118aa682b0b9bd343ce7f56211d`, the [published receipt](https://giodl73-repo.github.io/MDKIT/mdport/provenance.json) matched the exact project tree. The source ZIP, WASM, and JavaScript matched their SHA-256 digests. TRACKER's `scripts/check-workbench-ux.cjs` passed at 390 × 844 and 1280 × 900 CSS pixels.
