@@ -15,6 +15,11 @@ and compare the Markdown, findings, and HTML preview.
 *The bundled Markdown guide after running `mdkit build`. Select the image to
 open its source.*
 
+## Add citations to a Markdown site
+
+The [MDKIT citation extension](tools/markdown-citations/README.md) renders shared
+CSL JSON references in Python-Markdown sites such as MAXIM.
+
 ## Build a guide
 
 Install the MDKIT CLI from this checkout with Git and Rust 1.95.0.
