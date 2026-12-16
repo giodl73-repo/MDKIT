@@ -399,8 +399,9 @@ fn run_once(
             .any(|v| v.severity == ViolationSeverity::Error)
         {
             if !check_only {
-                // Copy source to output unchanged
-                std::fs::copy(source_path, &output_path)?;
+                if target == CompileTarget::Md && !output_path.exists() {
+                    std::fs::copy(source_path, &output_path)?;
+                }
                 compiled += 1;
                 if progress {
                     eprint!("\r  compiling {}/{}…  ", compiled, source_files.len());

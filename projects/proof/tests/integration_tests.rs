@@ -2052,10 +2052,7 @@ fn binary_compile_target_html_writes_html_document() {
 
 #[test]
 fn binary_compile_target_mdport_writes_ai_context_pack() {
-    let bin = debug_bin();
-    if !bin.exists() {
-        return;
-    }
+    let bin = env!("CARGO_BIN_EXE_proof");
 
     let dir = tempfile::tempdir().unwrap();
     let source = dir.path().join("guide.source.md");
@@ -2066,17 +2063,20 @@ fn binary_compile_target_mdport_writes_ai_context_pack() {
     )
     .unwrap();
 
-    let output = std::process::Command::new(&bin)
-        .arg("compile")
-        .arg(&source)
-        .arg("--root")
-        .arg(dir.path())
-        .arg("--target")
-        .arg("mdport")
-        .arg("-o")
-        .arg(&output_path)
-        .output()
-        .expect("failed to run proof compile");
+    let compile = || {
+        std::process::Command::new(bin)
+            .arg("compile")
+            .arg(&source)
+            .arg("--root")
+            .arg(dir.path())
+            .arg("--target")
+            .arg("mdport")
+            .arg("-o")
+            .arg(&output_path)
+            .output()
+            .expect("failed to run proof compile")
+    };
+    let output = compile();
 
     assert!(
         output.status.success(),
@@ -2101,6 +2101,14 @@ fn binary_compile_target_mdport_writes_ai_context_pack() {
     let manifest: serde_json::Value =
         serde_json::from_str(&std::fs::read_to_string(&manifest_path).unwrap()).unwrap();
     assert_eq!(manifest["artifacts"][0]["target"], "mdport");
+
+    // An existing output can be up to date even when the compile cache is cold.
+    std::fs::remove_dir_all(dir.path().join(".proof/cache/compile")).unwrap();
+    let output = compile();
+    assert!(output.status.success(), "{:?}", output);
+    let rebuilt: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&output_path).unwrap()).unwrap();
+    assert_eq!(rebuilt, mdport);
 }
 
 #[test]
