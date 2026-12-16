@@ -1,5 +1,7 @@
 ---
 name: bench
+slug: bench
+tier: parliament
 version: "1.0"
 archetype: test-and-performance
 

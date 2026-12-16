@@ -1,7 +1,7 @@
 ---
 name: Repo Maintainer
 slug: repo-maintainer
-tier: stakeholder
+tier: stakeholders
 primary_concern: actionable corpus maintenance
 ---
 

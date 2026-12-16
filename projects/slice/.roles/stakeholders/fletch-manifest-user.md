@@ -1,7 +1,7 @@
 ---
 name: FLETCH Manifest User
 slug: fletch-manifest-user
-tier: stakeholder
+tier: stakeholders
 primary_concern: manifest and cacheline slicing
 ---
 

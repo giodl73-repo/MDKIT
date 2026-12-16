@@ -1,5 +1,7 @@
 ---
 name: schema
+slug: schema
+tier: parliament
 version: "1.0"
 archetype: rule-design-reviewer
 

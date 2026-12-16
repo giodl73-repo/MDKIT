@@ -1,5 +1,7 @@
 ---
 name: signal
+slug: signal
+tier: parliament
 version: "1.0"
 archetype: false-positive-analyst
 

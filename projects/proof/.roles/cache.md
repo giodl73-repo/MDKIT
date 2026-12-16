@@ -1,5 +1,7 @@
 ---
 name: cache
+slug: cache
+tier: parliament
 version: "1.0"
 archetype: cache-correctness-specialist
 

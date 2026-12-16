@@ -168,3 +168,11 @@ ZIP, WASM, and JavaScript matched the listed SHA-256 digests. The MDCROP,
 MDPORT, and SLICE records now include their primary task, recovery
 result, and exact tested revision. The CHARTER audit cleared all 15
 missing items and all five project membership checks passed.
+
+## Review role metadata
+
+Against `6b1ccd34`, fourteen PROOF role cards gained stable slugs and
+tiers. Nine MDCROP and SLICE role cards now match their stakeholders
+folder. CHARTER reports zero findings across all five projects, and
+the catalog check passes. Pages stages the changed documentation from
+the reviewed project trees and verifies the archive against each tree.

@@ -1,7 +1,7 @@
 ---
 name: ICELINES Query User
 slug: icelines-query-user
-tier: stakeholder
+tier: stakeholders
 primary_concern: domain-friendly query ergonomics
 ---
 

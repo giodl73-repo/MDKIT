@@ -1,5 +1,7 @@
 ---
 name: compose
+slug: compose
+tier: parliament
 version: "1.0"
 archetype: layout-and-visual-composition
 
