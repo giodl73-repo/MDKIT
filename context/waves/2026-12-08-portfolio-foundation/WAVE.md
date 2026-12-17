@@ -185,3 +185,12 @@ points. The mock and web libraries support their entry points. The same six
 production edges and three-package maximum chain remain, with no dependency
 findings. The exact Pages source list includes the five role manifests.
 BICK enforcement and all 45 locked offline all-feature workspace tests passed.
+
+## PROOF BICK role review
+
+On MDKIT revision 3e1bc1a, PROOF's terminal math renderer and character canvas
+have no internal production dependencies and are reusable kits. The native
+package and proof-core own document behavior. The web crate is an entry point.
+The native package still uses proof-core's rendering, checks and model API.
+The two kernel findings clear with the existing runtime dependency graph.
+The native-to-core finding and mixed native targets remain under review.
