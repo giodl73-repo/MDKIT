@@ -20,3 +20,6 @@ wasm-bindgen = "=0.2.127"
 # rstat-core's rand closure requires an explicit browser backend, even though
 # the selected scoring/summary path does not call its RNG APIs.
 getrandom = { version = "=0.2.17", features = ["js"] }
+
+[package.metadata.bick]
+role = "binary"

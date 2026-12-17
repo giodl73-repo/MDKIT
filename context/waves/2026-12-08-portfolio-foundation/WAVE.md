@@ -194,3 +194,12 @@ package and proof-core own document behavior. The web crate is an entry point.
 The native package still uses proof-core's rendering, checks and model API.
 The two kernel findings clear with the existing runtime dependency graph.
 The native-to-core finding and mixed native targets remain under review.
+
+## MDCROP BICK review
+
+On MDKIT base e587475 the MDCROP core owns the implementation. The CLI,
+browser, and standalone WASM probe are entry points. Both Cargo workspaces
+passed BICK enforcement and 69 locked offline tests passed. The reviewed
+probe-to-core path crosses a workspace boundary. The mixed browser and probe
+targets are intentional. The public CompetitorAdapter trait has no other
+in-tree references and remains with its owner pending consumer evidence.
