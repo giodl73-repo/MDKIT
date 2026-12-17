@@ -176,3 +176,12 @@ tiers. Nine MDCROP and SLICE role cards now match their stakeholders
 folder. CHARTER reports zero findings across all five projects, and
 the catalog check passes. Pages stages the changed documentation from
 the reviewed project trees and verifies the archive against each tree.
+
+## PROOF BICK role review
+
+On MDKIT revision 3e1bc1a, PROOF's terminal math renderer and character canvas
+have no internal production dependencies and are reusable kits. The native
+package and proof-core own document behavior. The web crate is an entry point.
+The native package still uses proof-core's rendering, checks and model API.
+The two kernel findings clear with the existing runtime dependency graph.
+The native-to-core finding and mixed native targets remain under review.
