@@ -66,7 +66,7 @@ figure = ["image"]
 svg = ["figure", "resvg"]
 
 [workspace]
-members=["crates/proof-core","crates/proof-web","crates/proof-math","crates/proof-canvas"]
+members=["crates/proof-contract","crates/proof-core","crates/proof-web","crates/proof-math","crates/proof-canvas"]
 resolver="2"
 
 [package.metadata.bick]

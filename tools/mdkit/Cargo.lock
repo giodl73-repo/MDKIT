@@ -548,10 +548,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "proof-contract"
+version = "0.1.0"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "proof-core"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "proof-contract",
  "pulldown-cmark",
  "serde",
  "serde_json",
