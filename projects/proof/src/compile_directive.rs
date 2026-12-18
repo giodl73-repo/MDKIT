@@ -1646,7 +1646,10 @@ README.md
         assert!(attrs.no_chrome);
 
         let defaults = parse_chart_attrs("");
-        assert!(matches!(defaults.kind, proof_contract::chart::ChartKind::Bar));
+        assert!(matches!(
+            defaults.kind,
+            proof_contract::chart::ChartKind::Bar
+        ));
         assert_eq!(defaults.width, 60);
         assert_eq!(defaults.height, 8);
         assert_eq!(defaults.title, None);
@@ -1660,7 +1663,10 @@ README.md
             &["Jan: 12", "Feb: 18"],
         );
 
-        assert!(matches!(chart.attrs.kind, proof_contract::chart::ChartKind::Line));
+        assert!(matches!(
+            chart.attrs.kind,
+            proof_contract::chart::ChartKind::Line
+        ));
         assert_eq!(chart.source.as_deref(), Some("md://metrics.md#table:0"));
         assert_eq!(chart.label_field.as_deref(), Some("month"));
         assert_eq!(chart.value_field.as_deref(), Some("revenue"));
