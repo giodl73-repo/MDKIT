@@ -1,6 +1,8 @@
 //! Shared check interface and diagnostic types.
 
+pub mod chart;
 pub mod diagnostic;
+pub mod outline;
 
 use diagnostic::Diagnostic;
 use std::path::Path;

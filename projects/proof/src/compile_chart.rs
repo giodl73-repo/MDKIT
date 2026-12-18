@@ -1,6 +1,6 @@
 use std::path::Path;
 
-use crate::chart::{ChartAttrs, ChartData, ChartPoint};
+use proof_contract::chart::{ChartAttrs, ChartData, ChartPoint};
 use crate::compile_output;
 use crate::compile_source::resolve_source_for_compile;
 use crate::compile_types::{CompileViolation, ViolationSeverity};

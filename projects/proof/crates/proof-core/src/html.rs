@@ -43,14 +43,7 @@ pub fn code_block_lines(source: &str) -> std::collections::HashSet<usize> {
     lines
 }
 
-/// A heading in the same CommonMark event stream used for browser HTML.
-#[derive(Debug, Clone, serde::Serialize, PartialEq, Eq)]
-pub struct OutlineHeading {
-    pub level: u8,
-    pub line: usize,
-    pub title: String,
-    pub anchor: String,
-}
+pub use proof_contract::outline::OutlineHeading;
 
 /// Browser HTML with document-local, unique heading anchors and source locations.
 /// The native fragment renderer retains its existing output contract.
