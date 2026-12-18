@@ -1,5 +1,5 @@
 //! Single-document browser policy; no filesystem/corpus admission.
-use proof_contract::{diagnostic::Diagnostic, Check};
+use proof_contract::{diagnostic::Diagnostic, outline::OutlineHeading, Check};
 use proof_core::{
     checks::{
         ascii_box::AsciiBoxCheck, ascii_char::AsciiCharCheck, markdown::MarkdownCheck,
@@ -18,7 +18,7 @@ pub struct Output {
     pub terminal: String,
     pub html: String,
     pub diagnostics: Vec<Diagnostic>,
-    pub outline: Vec<proof_core::html::OutlineHeading>,
+    pub outline: Vec<OutlineHeading>,
     pub unassessed: Vec<&'static str>,
 }
 pub fn evaluate(source: &str) -> Result<Output, String> {

@@ -159,7 +159,7 @@ pub(crate) enum Directive {
     },
     /// proof:chart — full bar or line chart (distinct from sparkline elements).
     Chart {
-        attrs: crate::chart::ChartAttrs,
+        attrs: proof_contract::chart::ChartAttrs,
         /// md:// URI of a data table when source-driven; None for inline body data.
         source: Option<String>,
         /// Column name for category labels when source is set.
@@ -750,11 +750,11 @@ pub(crate) fn parse_layout_directive(attrs_str: &str, body: &[&str]) -> LayoutDi
     LayoutDirective { uris, attrs }
 }
 
-pub(crate) fn parse_chart_attrs(attrs_str: &str) -> crate::chart::ChartAttrs {
+pub(crate) fn parse_chart_attrs(attrs_str: &str) -> proof_contract::chart::ChartAttrs {
     let kind = extract_attr_value(attrs_str, "kind")
         .as_deref()
-        .and_then(crate::chart::ChartKind::parse)
-        .unwrap_or(crate::chart::ChartKind::Bar);
+        .and_then(proof_contract::chart::ChartKind::parse)
+        .unwrap_or(proof_contract::chart::ChartKind::Bar);
     let width = extract_attr_value(attrs_str, "width")
         .and_then(|s| s.parse().ok())
         .unwrap_or(60);
@@ -771,7 +771,7 @@ pub(crate) fn parse_chart_attrs(attrs_str: &str) -> crate::chart::ChartAttrs {
         .map(|s| s == "true")
         .unwrap_or(false);
 
-    crate::chart::ChartAttrs {
+    proof_contract::chart::ChartAttrs {
         kind,
         width,
         height,
@@ -784,7 +784,7 @@ pub(crate) fn parse_chart_attrs(attrs_str: &str) -> crate::chart::ChartAttrs {
 }
 
 pub(crate) struct ChartDirective {
-    pub(crate) attrs: crate::chart::ChartAttrs,
+    pub(crate) attrs: proof_contract::chart::ChartAttrs,
     pub(crate) source: Option<String>,
     pub(crate) label_field: Option<String>,
     pub(crate) value_field: Option<String>,
@@ -1636,7 +1636,7 @@ README.md
             "kind=line width=72 height=12 title=\"Velocity\" xlabel=Time y-label=Speed max=100 no-chrome=true",
         );
 
-        assert!(matches!(attrs.kind, crate::chart::ChartKind::Line));
+        assert!(matches!(attrs.kind, proof_contract::chart::ChartKind::Line));
         assert_eq!(attrs.width, 72);
         assert_eq!(attrs.height, 12);
         assert_eq!(attrs.title.as_deref(), Some("Velocity"));
@@ -1646,7 +1646,10 @@ README.md
         assert!(attrs.no_chrome);
 
         let defaults = parse_chart_attrs("");
-        assert!(matches!(defaults.kind, crate::chart::ChartKind::Bar));
+        assert!(matches!(
+            defaults.kind,
+            proof_contract::chart::ChartKind::Bar
+        ));
         assert_eq!(defaults.width, 60);
         assert_eq!(defaults.height, 8);
         assert_eq!(defaults.title, None);
@@ -1660,7 +1663,10 @@ README.md
             &["Jan: 12", "Feb: 18"],
         );
 
-        assert!(matches!(chart.attrs.kind, crate::chart::ChartKind::Line));
+        assert!(matches!(
+            chart.attrs.kind,
+            proof_contract::chart::ChartKind::Line
+        ));
         assert_eq!(chart.source.as_deref(), Some("md://metrics.md#table:0"));
         assert_eq!(chart.label_field.as_deref(), Some("month"));
         assert_eq!(chart.value_field.as_deref(), Some("revenue"));

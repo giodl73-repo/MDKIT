@@ -1,8 +1,6 @@
 //! Bounded browser data binding over the same native parsers and renderer.
-use proof_core::{
-    chart::{ChartAttrs, ChartData, ChartKind, ChartPoint},
-    data,
-};
+use proof_contract::chart::{ChartAttrs, ChartData, ChartKind, ChartPoint};
+use proof_core::data;
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
 type Rows = (Vec<String>, Vec<HashMap<String, String>>);

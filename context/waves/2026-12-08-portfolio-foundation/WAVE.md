@@ -228,3 +228,9 @@ configuration, and HTML rendering calls in the compatibility review
 for any PROOF library split.
 
 All five locked MDKIT CLI integration tests passed on Windows.
+
+### PROOF rendering records
+
+On base 4254985, chart inputs, chart errors, and document outline records move into proof-contract. The browser adapter and native compiler import shared records from that crate. The renderer stays in proof-core, which re-exports the former paths for callers.
+
+Locked tests for proof-contract, proof-core, and proof-web passed 124 tests. The native PROOF package and the proof-web wasm32 target passed locked build checks. Hosted validation is pending.
