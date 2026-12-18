@@ -3,9 +3,9 @@
 /// Checks heading counts, required sections, and required content patterns.
 /// All heading detection skips content inside fenced code blocks to avoid
 /// false positives from code comments that start with `#`.
-use crate::checks::Check;
-use crate::config::{MarkdownConfig, PatternSeverity};
-use crate::diagnostic::Diagnostic;
+use crate::portable::checks::Check;
+use crate::portable::config::{MarkdownConfig, PatternSeverity};
+use crate::portable::diagnostic::Diagnostic;
 use std::path::{Path, PathBuf};
 
 pub struct MarkdownCheck {

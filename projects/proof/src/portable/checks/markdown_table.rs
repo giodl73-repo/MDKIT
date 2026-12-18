@@ -12,9 +12,9 @@
 ///
 /// Tables are detected OUTSIDE code blocks only.
 /// Separator cells must match: optional spaces + optional `:` + 3+ dashes + optional `:` + optional spaces
-use crate::checks::Check;
-use crate::config::{MarkdownTableConfig, TableSchema};
-use crate::diagnostic::Diagnostic;
+use crate::portable::checks::Check;
+use crate::portable::config::{MarkdownTableConfig, TableSchema};
+use crate::portable::diagnostic::Diagnostic;
 use std::path::Path;
 
 pub struct MarkdownTableCheck {
@@ -807,7 +807,7 @@ fn code_block_mask(lines: &[&str]) -> Vec<bool> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::config::{MarkdownTableConfig, TableSchema};
+    use crate::portable::config::{MarkdownTableConfig, TableSchema};
     use std::collections::HashMap;
 
     fn default_check() -> MarkdownTableCheck {
@@ -824,7 +824,7 @@ mod tests {
         let diags = default_check().check(Path::new("t.md"), content);
         let errs: Vec<_> = diags
             .iter()
-            .filter(|d| matches!(d.severity, crate::diagnostic::Severity::Error))
+            .filter(|d| matches!(d.severity, crate::portable::diagnostic::Severity::Error))
             .collect();
         assert!(
             errs.is_empty(),

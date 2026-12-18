@@ -1,2 +1,2 @@
 //! Shared native/browser implementation.
-pub use proof_core::checks::markdown_table::*;
+pub use crate::portable::checks::markdown_table::*;

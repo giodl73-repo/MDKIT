@@ -1,6 +1,6 @@
 //! Bounded browser data binding over the same native parsers and renderer.
 use proof_contract::chart::{ChartAttrs, ChartData, ChartKind, ChartPoint};
-use proof_core::data;
+use proof_lib::portable::data;
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
 type Rows = (Vec<String>, Vec<HashMap<String, String>>);
@@ -134,7 +134,7 @@ pub fn render_data_chart_json(
             extras: vec![],
         });
     }
-    let text = proof_core::chart::render_chart(
+    let text = proof_lib::portable::chart::render_chart(
         &ChartData(points),
         &ChartAttrs {
             kind,
@@ -162,8 +162,10 @@ pub fn render_data_chart_json(
 }
 #[cfg_attr(feature = "wasm", wasm_bindgen::prelude::wasm_bindgen)]
 pub fn append_chart_json(source: &str, markdown: &str) -> Result<String, String> {
-    serde_json::to_string(&proof_core::html::append_fenced_block(source, markdown)?)
-        .map_err(|e| e.to_string())
+    serde_json::to_string(&proof_lib::portable::html::append_fenced_block(
+        source, markdown,
+    )?)
+    .map_err(|e| e.to_string())
 }
 #[cfg(test)]
 mod tests {

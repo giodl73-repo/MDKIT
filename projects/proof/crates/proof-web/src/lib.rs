@@ -1,6 +1,6 @@
 //! Single-document browser policy; no filesystem/corpus admission.
 use proof_contract::{diagnostic::Diagnostic, outline::OutlineHeading, Check};
-use proof_core::{
+use proof_lib::portable::{
     checks::{
         ascii_box::AsciiBoxCheck, ascii_char::AsciiCharCheck, markdown::MarkdownCheck,
         markdown_table::MarkdownTableCheck,
@@ -76,7 +76,7 @@ pub fn evaluate(source: &str) -> Result<Output, String> {
     diagnostics
         .sort_by(|a, b| (a.span.line, a.span.col, a.code).cmp(&(b.span.line, b.span.col, b.code)));
     // Fence contents stay literal; math expansion is a terminal view, never source replacement.
-    let code_lines = proof_core::html::code_block_lines(&source);
+    let code_lines = proof_lib::portable::html::code_block_lines(&source);
     let terminal = source
         .lines()
         .enumerate()
@@ -103,7 +103,7 @@ pub fn evaluate(source: &str) -> Result<Output, String> {
         .join("\n");
     diagnostics
         .sort_by(|a, b| (a.span.line, a.span.col, a.code).cmp(&(b.span.line, b.span.col, b.code)));
-    let (fragment, outline) = proof_core::html::markdown_to_html_with_outline(&source);
+    let (fragment, outline) = proof_lib::portable::html::markdown_to_html_with_outline(&source);
     let html=format!("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>PROOF document</title><style>body{{font-family:system-ui;line-height:1.6;padding:20px;overflow-wrap:anywhere}}pre{{overflow:auto;padding:12px;background:#f4f4f0}}table{{border-collapse:collapse}}td,th{{border:1px solid #bbb;padding:8px}}img{{max-width:100%}}</style></head><body>{fragment}</body></html>");
     Ok(Output {
         model: "proof-workbench-v1",
