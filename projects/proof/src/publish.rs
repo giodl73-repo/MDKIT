@@ -1,4 +1,4 @@
-use proof_core::html::markdown_to_html_fragment;
+use crate::portable::html::markdown_to_html_fragment;
 use serde::Serialize;
 use std::{
     fmt::Write as _,

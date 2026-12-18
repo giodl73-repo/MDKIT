@@ -1,2 +1,2 @@
 //! Shared native/browser implementation.
-pub use proof_core::checks::ascii_box::*;
+pub use crate::portable::checks::ascii_box::*;

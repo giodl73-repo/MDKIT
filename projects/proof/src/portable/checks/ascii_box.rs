@@ -9,9 +9,9 @@
 ///   1. All rows in a box have the same visual width
 ///   2. Column separators (| │) align exactly with border junction chars (+ ┬ ┼ etc.)
 ///   3. Boxes are properly closed (every opened box has a bottom border)
-use crate::checks::Check;
-use crate::config::AsciiBoxConfig;
-use crate::diagnostic::{Diagnostic, RichContext};
+use crate::portable::checks::Check;
+use crate::portable::config::AsciiBoxConfig;
+use crate::portable::diagnostic::{Diagnostic, RichContext};
 use std::collections::BTreeMap;
 use std::path::Path;
 use unicode_width::UnicodeWidthChar;

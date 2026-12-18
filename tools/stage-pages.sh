@@ -17,7 +17,7 @@ tree="$(git rev-parse "HEAD:projects/$name")"
 original_tree="$(git rev-parse "$revision^{tree}")"
 if [[ "$tree" != "$original_tree" ]]; then
     case "$name" in
-        proof) expected=$'.roles/backfill.md\n.roles/bench.md\n.roles/book.md\n.roles/cache.md\n.roles/compose.md\n.roles/office.md\n.roles/panel.md\n.roles/parse.md\n.roles/pixel.md\n.roles/press.md\n.roles/schema.md\n.roles/signal.md\n.roles/source.md\n.roles/stage.md\nCargo.lock\nCargo.toml\ncrates/proof-canvas/Cargo.toml\ncrates/proof-contract/Cargo.toml\ncrates/proof-contract/src/chart.rs\ncrates/proof-contract/src/diagnostic.rs\ncrates/proof-contract/src/lib.rs\ncrates/proof-contract/src/outline.rs\ncrates/proof-core/Cargo.toml\ncrates/proof-core/src/chart/render.rs\ncrates/proof-core/src/checks/mod.rs\ncrates/proof-core/src/diagnostic.rs\ncrates/proof-core/src/html.rs\ncrates/proof-math/Cargo.toml\ncrates/proof-web/Cargo.toml\ncrates/proof-web/src/data_chart.rs\ncrates/proof-web/src/lib.rs\nsrc/checks/mod.rs\nsrc/cmd_compile.rs\nsrc/compile_chart.rs\nsrc/compile_directive.rs\nsrc/diagnostic.rs\ntests/browser/launcher-readiness.spec.js\ntests/integration_tests.rs\ntools/build-pages.py\nweb/app.js\nweb/index.html' ;;
+        proof) expected=$'.roles/backfill.md\n.roles/bench.md\n.roles/book.md\n.roles/cache.md\n.roles/compose.md\n.roles/office.md\n.roles/panel.md\n.roles/parse.md\n.roles/pixel.md\n.roles/press.md\n.roles/schema.md\n.roles/signal.md\n.roles/source.md\n.roles/stage.md\nCargo.lock\nCargo.toml\ncrates/proof-canvas/Cargo.toml\ncrates/proof-contract/Cargo.toml\ncrates/proof-contract/src/chart.rs\ncrates/proof-contract/src/diagnostic.rs\ncrates/proof-contract/src/lib.rs\ncrates/proof-contract/src/outline.rs\nsrc/portable/chart/render.rs\nsrc/portable/checks/mod.rs\nsrc/portable/diagnostic.rs\nsrc/portable/html.rs\ncrates/proof-math/Cargo.toml\ncrates/proof-web/Cargo.toml\ncrates/proof-web/src/data_chart.rs\ncrates/proof-web/src/lib.rs\nsrc/checks/mod.rs\nsrc/cmd_compile.rs\nsrc/compile_chart.rs\nsrc/compile_directive.rs\nsrc/diagnostic.rs\ntests/browser/launcher-readiness.spec.js\ntests/integration_tests.rs\ntools/build-pages.py\nweb/app.js\nweb/index.html' ;;
         mdcrop) expected=$'.roles/stakeholders/future-agent.md\n.roles/stakeholders/proof-publisher.md\n.roles/stakeholders/rag-builder.md\n.roles/stakeholders/repo-maintainer.md\nCargo.lock\nCargo.toml\ncrates/mdcrop-cli/Cargo.toml\ncrates/mdcrop-core/Cargo.toml\ncrates/mdcrop-web/Cargo.toml\ntests/browser/launcher-readiness.spec.js\ntools/wasm-probe/Cargo.lock\ntools/wasm-probe/Cargo.toml\nweb/app.js' ;;
         slice) expected=$'.roles/stakeholders/crop-view-author.md\n.roles/stakeholders/fletch-manifest-user.md\n.roles/stakeholders/icelines-query-user.md\n.roles/stakeholders/mdport-pack-consumer.md\n.roles/stakeholders/proof-report-author.md\ncrates/slice-cli/Cargo.toml\ncrates/slice-core/Cargo.toml\ncrates/slice-mock-client/Cargo.toml\ncrates/slice-sqlite/Cargo.toml\ncrates/slice-web/Cargo.toml\ntests/browser/launcher-readiness.spec.js\nweb/app.js' ;;
         mdport) expected=$'Cargo.toml\ncrates/mdport-web/Cargo.toml\ntests/browser/launcher-readiness.spec.js\nweb/app.js' ;;
@@ -58,8 +58,10 @@ npx playwright install --with-deps chromium
 case "$name" in
     proof)
         cargo fmt --all --check
-        cargo test --locked -p proof-core -p proof-web -p proof-math -p proof-canvas
-        cargo clippy --locked -p proof-core -p proof-web -p proof-math -p proof-canvas --all-targets -- -D warnings
+        cargo test --locked -p proof --no-default-features --lib
+        cargo test --locked -p proof-web -p proof-math -p proof-canvas
+        cargo clippy --locked -p proof --no-default-features --lib -- -D warnings
+        cargo clippy --locked -p proof-web -p proof-math -p proof-canvas --all-targets -- -D warnings
         python tools/build-pages.py
         npm run test:pages
         ;;

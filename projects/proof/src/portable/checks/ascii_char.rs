@@ -16,9 +16,9 @@
 ///   Fullwidth (F): Fullwidth ASCII variants (Ａ, Ｂ, …) — 2 columns
 ///
 /// See: specs/unicode-east-asian-width.md, specs/gfm-code-blocks.md
-use crate::checks::Check;
-use crate::config::AsciiCharConfig;
-use crate::diagnostic::Diagnostic;
+use crate::portable::checks::Check;
+use crate::portable::config::AsciiCharConfig;
+use crate::portable::diagnostic::Diagnostic;
 use std::path::Path;
 use unicode_width::UnicodeWidthChar;
 
@@ -181,7 +181,7 @@ mod tests {
         let diags = check_default().check(Path::new("test.md"), content);
         let errs: Vec<_> = diags
             .iter()
-            .filter(|d| d.severity == crate::diagnostic::Severity::Error)
+            .filter(|d| d.severity == crate::portable::diagnostic::Severity::Error)
             .collect();
         assert!(!errs.is_empty(), "CJK chars must be reported as errors");
         assert!(
@@ -198,7 +198,8 @@ mod tests {
         let errs: Vec<_> = diags
             .iter()
             .filter(|d| {
-                d.code == "ascii_char_range" && d.severity == crate::diagnostic::Severity::Error
+                d.code == "ascii_char_range"
+                    && d.severity == crate::portable::diagnostic::Severity::Error
             })
             .collect();
         assert!(!errs.is_empty(), "fullwidth Latin must be error");

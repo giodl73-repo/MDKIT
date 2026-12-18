@@ -154,7 +154,7 @@ pub(crate) struct SourceRow {
 /// is treated as a table row if it contains at least one `|` character; the
 /// separator row (`---|---|---` or `------ | -----`) is identified by being
 /// the second non-prose row and consisting only of dashes/pipes/whitespace.
-pub use proof_core::data::{parse_json_source, parse_md_table};
+pub use crate::portable::data::{parse_json_source, parse_md_table};
 
 // ─────────────────────────────────────────────────────────
 // Hierarchical tree builder (shared across kinds)

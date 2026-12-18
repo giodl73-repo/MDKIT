@@ -234,3 +234,18 @@ All five locked MDKIT CLI integration tests passed on Windows.
 On base 4254985, chart inputs, chart errors, and document outline records move into proof-contract. The browser adapter and native compiler import shared records from that crate. The renderer stays in proof-core, which re-exports the former paths for callers.
 
 Locked tests for proof-contract, proof-core, and proof-web passed 124 tests. The native PROOF package and the proof-web wasm32 target passed locked build checks. Hosted validation is pending.
+
+### PROOF implementation ownership
+
+On MDKIT base 1921df0, PROOF consolidates its native and portable modules
+in the proof package. The default native feature serves the CLI and MDKIT.
+The browser adapter selects the portable API without enabling native
+dependencies. Existing native proof_lib paths remain available. Workspace
+consumers of the former proof-core package use proof_lib::portable.
+
+BICK enforcement passed for PROOF across five packages and six internal
+normal dependencies, and for the standalone MDKIT CLI. The locked WASM
+target check and MDKIT compile check passed. The browser Cargo tree
+excluded the native CLI, MDPATH, file watcher, Rayon, and canvas crates.
+Both staged Clippy checks and shell syntax validation passed.
+Locked offline validation passed 1,174 PROOF workspace tests, 116 portable-library tests, and five MDKIT CLI tests. Hosted workbench validation is pending.

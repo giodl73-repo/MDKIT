@@ -800,7 +800,6 @@ dependencies = [
  "pretty_assertions",
  "proof-canvas",
  "proof-contract",
- "proof-core",
  "proof-math",
  "pulldown-cmark",
  "rayon",
@@ -832,20 +831,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "proof-core"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "proof-contract",
- "pulldown-cmark",
- "serde",
- "serde_json",
- "tempfile",
- "toml",
- "unicode-width",
-]
-
-[[package]]
 name = "proof-math"
 version = "0.1.0"
 dependencies = [
@@ -856,8 +841,8 @@ dependencies = [
 name = "proof-web"
 version = "0.1.0"
 dependencies = [
+ "proof",
  "proof-contract",
- "proof-core",
  "proof-math",
  "serde",
  "serde_json",
