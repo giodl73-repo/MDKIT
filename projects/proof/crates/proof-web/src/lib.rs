@@ -1,11 +1,11 @@
 //! Single-document browser policy; no filesystem/corpus admission.
+use proof_contract::{diagnostic::Diagnostic, Check};
 use proof_core::{
     checks::{
         ascii_box::AsciiBoxCheck, ascii_char::AsciiCharCheck, markdown::MarkdownCheck,
-        markdown_table::MarkdownTableCheck, Check,
+        markdown_table::MarkdownTableCheck,
     },
     config::{AsciiBoxConfig, AsciiCharConfig, MarkdownConfig, MarkdownTableConfig},
-    diagnostic::Diagnostic,
 };
 use serde::Serialize;
 mod data_chart;

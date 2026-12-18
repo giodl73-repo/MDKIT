@@ -8,6 +8,7 @@ crate-type=["cdylib","rlib"]
 [features]
 wasm=["dep:wasm-bindgen"]
 [dependencies]
+proof-contract={path="../proof-contract"}
 proof-core={path="../proof-core"}
 proof-math={path="../proof-math"}
 serde={version="1",features=["derive"]}

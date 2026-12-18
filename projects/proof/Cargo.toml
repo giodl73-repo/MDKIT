@@ -21,6 +21,7 @@ name = "proof_lib"
 path = "src/lib.rs"
 
 [dependencies]
+proof-contract={path="crates/proof-contract"}
 proof-core={path="crates/proof-core"}
 clap = { version = "4", features = ["derive", "color"] }
 serde = { version = "1", features = ["derive"] }
