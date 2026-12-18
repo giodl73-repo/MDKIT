@@ -8,4 +8,4 @@ pub mod markdown;
 pub mod markdown_table;
 pub mod source_links;
 
-pub use proof_core::checks::Check;
+pub use proof_contract::Check;

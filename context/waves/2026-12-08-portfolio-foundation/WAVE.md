@@ -203,3 +203,15 @@ passed BICK enforcement and 69 locked offline tests passed. The reviewed
 probe-to-core path crosses a workspace boundary. The mixed browser and probe
 targets are intentional. The public CompetitorAdapter trait has no other
 in-tree references and remains with its owner pending consumer evidence.
+
+## PROOF contract consumers
+
+At MDKIT c1d3156, the native library and browser adapter both obtained
+Check and Diagnostic through proof-core. They now import those shared
+types directly from proof-contract. Existing proof_lib and proof-core
+re-exports retain the same type identities. Concrete check, rendering,
+configuration, and chart behavior still comes from proof-core, so the
+native implementation dependency remains a BICK finding.
+
+Locked native tests for proof and proof-web passed on Windows. The locked
+proof-web check with the wasm feature passed on wasm32-unknown-unknown.

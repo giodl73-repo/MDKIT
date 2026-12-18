@@ -1,2 +1,2 @@
-//! Shared native/browser implementation.
-pub use proof_core::diagnostic::*;
+//! Shared native/browser diagnostic types.
+pub use proof_contract::diagnostic::*;
