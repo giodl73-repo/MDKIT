@@ -215,3 +215,16 @@ native implementation dependency remains a BICK finding.
 
 Locked native tests for proof and proof-web passed on Windows. The locked
 proof-web check with the wasm feature passed on wasm32-unknown-unknown.
+
+## MDKIT CLI crate role and PROOF consumer
+
+The standalone MDKIT CLI at bbced6a composes PROOF compilation, policy
+loading, and HTML rendering behind its Build command. Declare the CLI
+as an entry point. BICK reports the cross-workspace PROOF Cargo manifest
+as an advisory, and the CLI passes enforcement.
+
+The CLI is a concrete consumer of proof_lib. Keep its compile, lint
+configuration, and HTML rendering calls in the compatibility review
+for any PROOF library split.
+
+All five locked MDKIT CLI integration tests passed on Windows.
